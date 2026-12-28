@@ -39,6 +39,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full fetch: shallow fetch-by-SHA raced the first push of main
+          # ("couldn't find remote ref <sha>"); repo is small, be robust.
+          fetch-depth: 0
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2

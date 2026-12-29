@@ -38,7 +38,7 @@ jobs:
       DB_PASSWORD: secret
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           # Full fetch: shallow fetch-by-SHA raced the first push of main
           # ("couldn't find remote ref <sha>"); repo is small, be robust.

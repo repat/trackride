@@ -98,6 +98,14 @@
   .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
   footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
   footer a:hover { text-decoration: underline; }
+  .shots { grid-template-columns: 1fr; max-width: 880px; margin-left: auto; margin-right: auto; }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(24, 53, 74, 0.08);
+  }
+  .shots figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
   @media (max-width: 640px) {
     .hero { padding: 3rem 0 2rem; }
     .privacy { padding: 1.5rem; }
@@ -175,6 +183,24 @@
             driver is actually travelling to them.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="shots-heading">
+      <h2 id="shots-heading">See it in action</h2>
+      <div class="grid shots">
+        <figure>
+          <img src="assets/screenshots/dashboard.jpg" alt="Dispatcher dashboard showing today's route with three stops and the driver's status" loading="lazy" width="1470" height="771">
+          <figcaption><strong>Dispatcher dashboard</strong> — today&rsquo;s routes and drivers at a glance.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/route-pin-map.jpg" alt="Route stop editor with a map for placing the stop pin by clicking" loading="lazy" width="1470" height="771">
+          <figcaption><strong>Planning stops</strong> — pin the exact location on the map when address search isn&rsquo;t available.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/customer-live.jpg" alt="Customer tracking page showing the driver travelling to them on a live map" loading="lazy" width="1470" height="715">
+          <figcaption><strong>What the customer sees</strong> — live position only while the driver is travelling to them.</figcaption>
+        </figure>
       </div>
     </section>
 

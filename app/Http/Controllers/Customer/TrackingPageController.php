@@ -24,6 +24,21 @@ class TrackingPageController extends Controller
 
         return view('customer.tracking', [
             'token' => $token,
+            'trackingTranslations' => [
+                'scheduled' => __('ui.customer.js_scheduled'),
+                'waiting' => __('ui.customer.js_waiting'),
+                'en_route' => __('ui.customer.js_en_route'),
+                'arrived' => __('ui.customer.js_arrived'),
+                'completed' => __('ui.customer.js_completed'),
+                'skipped' => __('ui.customer.js_skipped'),
+                'cancelled' => __('ui.customer.js_cancelled'),
+                'expired' => __('ui.customer.js_expired'),
+                'you_are_next' => __('ui.customer.js_you_are_next'),
+                'before_one' => __('ui.customer.js_before_one'),
+                'before_many' => __('ui.customer.js_before_many'),
+                'eta_prefix' => __('ui.customer.js_eta_prefix'),
+                'last_updated' => __('ui.customer.js_last_updated'),
+            ],
             'companyName' => $company->name,
             'contactPhone' => $settings?->contact_phone,
             'contactUrl' => $settings?->contact_url,

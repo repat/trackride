@@ -7,21 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/customer-tracking.js'])
 </head>
 <body>
-<main class="customer-wrap" data-tracking-root data-url="{{ url('/api/v1/public/tracking/'.$token) }}" data-tile-url="{{ $mapTileUrl }}" data-translations='@json([
-        'scheduled' => __('ui.customer.js_scheduled'),
-        'waiting' => __('ui.customer.js_waiting'),
-        'en_route' => __('ui.customer.js_en_route'),
-        'arrived' => __('ui.customer.js_arrived'),
-        'completed' => __('ui.customer.js_completed'),
-        'skipped' => __('ui.customer.js_skipped'),
-        'cancelled' => __('ui.customer.js_cancelled'),
-        'expired' => __('ui.customer.js_expired'),
-        'you_are_next' => __('ui.customer.js_you_are_next'),
-        'before_one' => __('ui.customer.js_before_one'),
-        'before_many' => __('ui.customer.js_before_many'),
-        'eta_prefix' => __('ui.customer.js_eta_prefix'),
-        'last_updated' => __('ui.customer.js_last_updated'),
-    ])'>
+<main class="customer-wrap" data-tracking-root data-url="{{ url('/api/v1/public/tracking/'.$token) }}" data-tile-url="{{ $mapTileUrl }}" data-translations='@json($trackingTranslations)'>
     <div style="text-align:right;margin-bottom:0.5rem">
         <form method="POST" action="{{ route('locale.update') }}" style="display:inline">
             @csrf

@@ -125,6 +125,14 @@ class PrivacyTest extends TestCase
             ->assertJsonPath('status', 'expired');
     }
 
+    public function test_customer_tracking_page_renders(): void
+    {
+        $this->get(route('customer.tracking', $this->world['raws'][1]))
+            ->assertOk()
+            ->assertSee('tracking-status')
+            ->assertSee('data-translations');
+    }
+
     public function test_payload_keys_are_exact_allowlist(): void
     {
         $response = $this->getJson(route('api.v1.public.tracking', $this->world['raws'][1]));

@@ -11,7 +11,7 @@
         <label>Default visibility
             <select name="customer_visibility_default">
                 @foreach (['private', 'queue', 'eta', 'live'] as $mode)
-                    <option value="{{ $mode }}" @selected($settings->customer_visibility_default->value === $mode)>{{ $mode }}</option>
+                    <option value="{{ $mode }}" @selected($settings->customer_visibility_default->value === $mode)>{{ \App\Enums\VisibilityMode::from($mode)->label() }}</option>
                 @endforeach
             </select>
         </label>

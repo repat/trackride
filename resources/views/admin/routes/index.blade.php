@@ -17,7 +17,7 @@
         <select name="status">
             <option value="">All</option>
             @foreach (['draft', 'scheduled', 'active', 'completed', 'cancelled'] as $status)
-                <option value="{{ $status }}" @selected(request('status') === $status)>{{ $status }}</option>
+                <option value="{{ $status }}" @selected(request('status') === $status)>{{ \App\Enums\RouteStatus::from($status)->label() }}</option>
             @endforeach
         </select>
     </label>
@@ -33,7 +33,7 @@
             <td>{{ $route->service_date->toDateString() }}</td>
             <td><a href="{{ route('routes.show', $route) }}">{{ $route->title ?: 'Route #'.$route->id }}</a></td>
             <td>{{ $route->driver?->name }}</td>
-            <td><span class="badge">{{ $route->status->value }}</span></td>
+            <td><span class="badge">{{ $route->status->label() }}</span></td>
             <td>{{ $route->stops->count() }}</td>
         </tr>
     @empty

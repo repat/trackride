@@ -1,16 +1,16 @@
 @php($isPending = $stop->status->value === 'pending')
 <div class="card" data-stop-row data-stop-id="{{ $stop->id }}" @if ($isPending) data-pending-stop="1" @endif style="margin-bottom:.6rem">
     <strong>Stop {{ $stop->position }}: {{ $stop->customer_name }}</strong>
-    <span class="badge">{{ $stop->status->value }}</span>
+    <span class="badge">{{ $stop->status->label() }}</span>
     @if ($stop->geocode_status)
-        <span class="badge">{{ $stop->geocode_status->value }}</span>
+        <span class="badge">{{ $stop->geocode_status->label() }}</span>
     @endif
     <div class="muted">
         {{ $stop->address_line }}, {{ $stop->postal_code }} {{ $stop->city }} {{ $stop->country_code }}
         @if ($stop->customer_phone) · {{ $stop->customer_phone }} @endif
         · {{ $stop->service_duration_minutes }} min
         @if ($stop->latitude !== null) · {{ $stop->latitude }}, {{ $stop->longitude }} @endif
-        @if ($stop->visibility_mode) · visibility: {{ $stop->visibility_mode->value }} @endif
+        @if ($stop->visibility_mode) · visibility: {{ $stop->visibility_mode->label() }} @endif
     </div>
     @if ($stop->instructions)<div>{{ $stop->instructions }}</div>@endif
     @if ($stop->arrived_at)<div class="muted">Arrived {{ $stop->arrived_at->format('H:i') }}</div>@endif
@@ -44,7 +44,13 @@
                 <label>Address<input name="address_line" value="{{ $stop->address_line }}"></label>
                 <label>Postal code<input name="postal_code" value="{{ $stop->postal_code }}"></label>
                 <label>City<input name="city" value="{{ $stop->city }}"></label>
-                <label>Country code<input name="country_code" value="{{ $stop->country_code }}" maxlength="2"></label>
+                <label>Country
+                    <select name="country_code">
+                        @foreach (config('countries') as $code => $countryName)
+                            <option value="{{ $code }}" @selected(old('country_code', $stop->country_code) === $code)>{{ $countryName }} ({{ $code }})</option>
+                        @endforeach
+                    </select>
+                </label>
                 <label>Latitude<input id="lat-{{ $stop->id }}" name="latitude" value="{{ $stop->latitude }}" inputmode="decimal"></label>
                 <label>Longitude<input id="lng-{{ $stop->id }}" name="longitude" value="{{ $stop->longitude }}" inputmode="decimal"></label>
                 <input type="hidden" id="geocode-status-{{ $stop->id }}" name="geocode_status" value="{{ $stop->geocode_status->value }}">
@@ -54,7 +60,7 @@
                     <select name="visibility_mode">
                         <option value="">inherit company</option>
                         @foreach (['private', 'queue', 'eta', 'live'] as $mode)
-                            <option value="{{ $mode }}" @selected($stop->visibility_mode?->value === $mode)>{{ $mode }}</option>
+                            <option value="{{ $mode }}" @selected($stop->visibility_mode?->value === $mode)>{{ \App\Enums\VisibilityMode::from($mode)->label() }}</option>
                         @endforeach
                     </select>
                 </label>

@@ -2,6 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\GeocodeStatus;
+use App\Enums\RouteStatus;
+use App\Enums\StopStatus;
+use App\Enums\UserRole;
+use App\Enums\VisibilityMode;
 use App\Services\RouteProgressService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -111,6 +116,48 @@ class RouteProgressTest extends TestCase
         $this->assertNotFalse($reorderPos);
         $this->assertNotFalse($lastRotatePos);
         $this->assertGreaterThan($lastRotatePos, $reorderPos, 'Reorder form must follow (not wrap) the per-stop forms.');
+    }
+
+    public function test_enum_labels_are_human_readable(): void
+    {
+        $this->assertSame('En Route', StopStatus::EnRoute->label());
+        $this->assertSame('In Service', StopStatus::InService->label());
+        $this->assertSame('Not geocoded', GeocodeStatus::NotGeocoded->label());
+        $this->assertSame('ETA', VisibilityMode::Eta->label());
+        $this->assertSame('Platform Admin', UserRole::PlatformAdmin->label());
+        $this->assertSame('Scheduled', RouteStatus::Scheduled->label());
+        $this->assertSame('en_route', StopStatus::EnRoute->value);
+    }
+
+    public function test_stop_country_must_be_valid_iso_alpha2_and_dropdown_renders(): void
+    {
+        $company = $this->makeCompany();
+        $driver = $this->makeDriver($company);
+        $admin = $this->makeUser($company, 'admin');
+        [$route] = $this->makeRouteWithStops($company, $driver, [[]], 'scheduled');
+
+        $this->actingAs($admin)
+            ->get(route('routes.show', $route))
+            ->assertOk()
+            ->assertSee('Germany (DE)')
+            ->assertSee('value="GB"', false);
+
+        $payload = [
+            'customer_name' => 'Test',
+            'address_line' => 'High Street 1',
+            'postal_code' => 'SW1A 1AA',
+            'city' => 'London',
+        ];
+
+        $this->actingAs($admin)
+            ->post(route('routes.stops.store', $route), $payload + ['country_code' => 'XX'])
+            ->assertSessionHasErrors('country_code');
+
+        $this->actingAs($admin)
+            ->post(route('routes.stops.store', $route), $payload + ['country_code' => 'GB'])
+            ->assertRedirect(route('routes.show', $route));
+
+        $this->assertDatabaseHas('stops', ['route_id' => $route->id, 'country_code' => 'GB']);
     }
 
     public function test_route_company_always_matches_driver_company(): void

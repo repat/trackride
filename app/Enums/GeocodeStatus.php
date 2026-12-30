@@ -9,4 +9,15 @@ enum GeocodeStatus: string
     case Pinned = 'pinned';
     case Manual = 'manual';
     case Failed = 'failed';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::NotGeocoded => 'Not geocoded',
+            self::Geocoded => 'Geocoded',
+            self::Pinned => 'Pinned',
+            self::Manual => 'Manual',
+            self::Failed => 'Failed',
+        };
+    }
 }

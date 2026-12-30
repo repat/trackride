@@ -7,7 +7,7 @@
 <label>Role *
     <select name="role">
         @foreach (['admin', 'dispatcher'] as $role)
-            <option value="{{ $role }}" @selected(old('role', $user->role->value ?? 'dispatcher') === $role)>{{ $role }}</option>
+            <option value="{{ $role }}" @selected(old('role', $user->role->value ?? 'dispatcher') === $role)>{{ \App\Enums\UserRole::from($role)->label() }}</option>
         @endforeach
     </select>
 </label>

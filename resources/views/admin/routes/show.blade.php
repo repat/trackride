@@ -6,7 +6,7 @@
     <p>
         {{ $route->service_date->toDateString() }} ·
         Driver: <a href="{{ route('drivers.show', $route->driver) }}">{{ $route->driver?->name }}</a> ·
-        <span class="badge">{{ $route->status->value }}</span>
+        <span class="badge">{{ $route->status->label() }}</span>
         @if ($route->scheduled_start_at) · from {{ $route->scheduled_start_at->format('H:i') }} @endif
         @if ($route->started_at) · started {{ $route->started_at->format('H:i') }} @endif
         @if ($route->completed_at) · completed {{ $route->completed_at->format('H:i') }} @endif
@@ -84,7 +84,13 @@
             <label>Address *<input name="address_line" required></label>
             <label>Postal code *<input name="postal_code" required></label>
             <label>City *<input name="city" required></label>
-            <label>Country code<input name="country_code" value="DE" maxlength="2"></label>
+            <label>Country
+                <select name="country_code">
+                    @foreach (config('countries') as $code => $countryName)
+                        <option value="{{ $code }}" @selected(old('country_code', 'DE') === $code)>{{ $countryName }} ({{ $code }})</option>
+                    @endforeach
+                </select>
+            </label>
             <label>Latitude<input name="latitude" inputmode="decimal"></label>
             <label>Longitude<input name="longitude" inputmode="decimal"></label>
             <label>Service minutes<input type="number" name="service_duration_minutes" min="0"></label>
@@ -93,7 +99,7 @@
                 <select name="visibility_mode">
                     <option value="">inherit company</option>
                     @foreach (['private', 'queue', 'eta', 'live'] as $mode)
-                        <option value="{{ $mode }}">{{ $mode }}</option>
+                        <option value="{{ $mode }}">{{ \App\Enums\VisibilityMode::from($mode)->label() }}</option>
                     @endforeach
                 </select>
             </label>

@@ -42,7 +42,7 @@
     <h2>Routes</h2>
     <ul>
     @forelse ($driver->routes as $route)
-        <li><a href="{{ route('routes.show', $route) }}">{{ $route->service_date->toDateString() }} — {{ $route->title ?: 'Route #'.$route->id }}</a> <span class="badge">{{ $route->status->value }}</span></li>
+        <li><a href="{{ route('routes.show', $route) }}">{{ $route->service_date->toDateString() }} — {{ $route->title ?: 'Route #'.$route->id }}</a> <span class="badge">{{ $route->status->label() }}</span></li>
     @empty
         <li>No routes.</li>
     @endforelse

@@ -7,10 +7,10 @@
     @forelse ($todayRoutes as $route)
         <div class="card">
             <strong><a href="{{ route('routes.show', $route) }}">{{ $route->title ?: 'Route #'.$route->id }}</a></strong>
-            <div class="muted">{{ $route->driver?->name }} · {{ $route->stops->count() }} stops · <span class="badge">{{ $route->status->value }}</span></div>
+            <div class="muted">{{ $route->driver?->name }} · {{ $route->stops->count() }} stops · <span class="badge">{{ $route->status->label() }}</span></div>
             <ul>
                 @foreach ($route->stops as $stop)
-                    <li>Stop {{ $stop->position }}: {{ $stop->customer_name }} — {{ $stop->status->value }}</li>
+                    <li>Stop {{ $stop->position }}: {{ $stop->customer_name }} — {{ $stop->status->label() }}</li>
                 @endforeach
             </ul>
         </div>

@@ -11,7 +11,7 @@
         <tr>
             <td>{{ $user->name }}@if ($user->id === auth()->id()) <span class="muted">(you)</span> @endif</td>
             <td>{{ $user->email }}</td>
-            <td><span class="badge">{{ $user->role->value }}</span></td>
+            <td><span class="badge">{{ $user->role->label() }}</span></td>
             <td>{{ $user->status }}</td>
             <td>{{ $user->last_login_at?->diffForHumans() ?? '—' }}</td>
             <td>

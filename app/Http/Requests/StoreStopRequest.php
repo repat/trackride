@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreStopRequest extends FormRequest
 {
@@ -22,7 +23,7 @@ class StoreStopRequest extends FormRequest
             'address_line' => ['required', 'string', 'max:255'],
             'postal_code' => ['required', 'string', 'max:20'],
             'city' => ['required', 'string', 'max:255'],
-            'country_code' => ['nullable', 'string', 'size:2'],
+            'country_code' => ['nullable', 'string', 'size:2', Rule::in(array_keys(config('countries', [])))],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'geocode_status' => ['nullable', 'in:not_geocoded,geocoded,pinned,manual,failed'],

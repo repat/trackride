@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.phpunit.result.cache
+assets/
+bootstrap/
+dist/
+node_modules/
+public/
+storage/
+vendor/

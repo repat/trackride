@@ -9,8 +9,8 @@
 <body>
 <main class="customer-wrap">
     <div class="card">
-        <div class="big-status">This tracking link has expired</div>
-        <p>The link may have been revoked, rotated, or the appointment day has ended. Please contact the company directly if you need an update.</p>
+        <div class="big-status">{{ __('ui.customer.expired_title') }}</div>
+        <p>{{ __('ui.customer.expired_text') }}</p>
     </div>
 </main>
 </body>

@@ -54,7 +54,7 @@ class StopController extends Controller
             $this->geocoding->geocodeStop($stop->refresh());
         }
 
-        return redirect()->route('routes.show', $route)->with('status', 'Stop added.');
+        return redirect()->route('routes.show', $route)->with('status', __('ui.flash.stop_added'));
     }
 
     public function update(UpdateStopRequest $request, Stop $stop): RedirectResponse
@@ -75,7 +75,7 @@ class StopController extends Controller
         $stop->save();
         $this->audit->log('stop.updated', $stop, ['route_id' => $stop->route_id], $stop->company_id);
 
-        return redirect()->route('routes.show', $stop->route_id)->with('status', 'Stop updated.');
+        return redirect()->route('routes.show', $stop->route_id)->with('status', __('ui.flash.stop_updated'));
     }
 
     public function destroy(Stop $stop): RedirectResponse
@@ -87,7 +87,7 @@ class StopController extends Controller
         $stop->delete();
         $this->audit->log('stop.deleted', $stop, ['route_id' => $routeId], $stop->company_id);
 
-        return redirect()->route('routes.show', $routeId)->with('status', 'Stop deleted.');
+        return redirect()->route('routes.show', $routeId)->with('status', __('ui.flash.stop_deleted'));
     }
 
     public function reorder(ReorderStopsRequest $request, Route $route): RedirectResponse
@@ -95,7 +95,7 @@ class StopController extends Controller
         $this->authorize('update', $route);
         $this->routeProgress->reorder($route, $request->validated()['stop_ids']);
 
-        return redirect()->route('routes.show', $route)->with('status', 'Stop order updated.');
+        return redirect()->route('routes.show', $route)->with('status', __('ui.flash.order_updated'));
     }
 
     public function geocode(Request $request, Stop $stop): JsonResponse|RedirectResponse
@@ -107,7 +107,7 @@ class StopController extends Controller
             return response()->json(['stop' => $stop->refresh()]);
         }
 
-        return back()->with('status', 'Geocoding attempted for stop.');
+        return back()->with('status', __('ui.flash.geocoding_attempted'));
     }
 
     public function createTrackingLink(Stop $stop): RedirectResponse
@@ -117,7 +117,7 @@ class StopController extends Controller
 
         return redirect()->route('routes.show', $stop->route_id)
             ->with('tracking_raw', $result['raw'])
-            ->with('status', 'Tracking link generated — copy it now, it will not be shown again.');
+            ->with('status', __('ui.flash.tracking_generated'));
     }
 
     public function rotateTrackingLink(Stop $stop): RedirectResponse
@@ -129,7 +129,7 @@ class StopController extends Controller
 
         return redirect()->route('routes.show', $stop->route_id)
             ->with('tracking_raw', $result['raw'])
-            ->with('status', 'Tracking link rotated — the old link no longer works.');
+            ->with('status', __('ui.flash.tracking_rotated'));
     }
 
     public function revokeTrackingLink(Stop $stop): RedirectResponse
@@ -139,7 +139,7 @@ class StopController extends Controller
             $this->trackingTokens->revoke($stop->trackingLink);
         }
 
-        return redirect()->route('routes.show', $stop->route_id)->with('status', 'Tracking link revoked.');
+        return redirect()->route('routes.show', $stop->route_id)->with('status', __('ui.flash.tracking_revoked'));
     }
 
     /**

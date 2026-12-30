@@ -35,7 +35,7 @@ class DevicePairingController extends Controller
         $this->authorize('revoke', $device);
         $this->pairing->revokeDevice($device);
 
-        return back()->with('status', 'Device revoked.');
+        return back()->with('status', __('ui.flash.device_revoked'));
     }
 
     protected function qrSvg(string $payload): string

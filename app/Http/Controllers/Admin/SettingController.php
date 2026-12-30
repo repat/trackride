@@ -48,7 +48,7 @@ class SettingController extends Controller
         $settings->update($data);
         $this->audit->log('settings.updated', $settings, ['fields' => array_keys($data)], $settings->company_id);
 
-        return redirect()->route('settings.index')->with('status', 'Settings saved.');
+        return redirect()->route('settings.index')->with('status', __('ui.flash.settings_saved'));
     }
 
     public function testMail(Request $request): RedirectResponse
@@ -64,7 +64,7 @@ class SettingController extends Controller
             return back()->withErrors(['mail' => 'Test email failed: '.$e->getMessage()]);
         }
 
-        return back()->with('status', 'Test email sent.');
+        return back()->with('status', __('ui.flash.test_email_sent'));
     }
 
     protected function settings(): CompanySetting

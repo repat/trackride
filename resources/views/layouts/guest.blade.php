@@ -7,6 +7,15 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+<div style="text-align:right;margin-bottom:0.75rem">
+    <form method="POST" action="{{ route('locale.update') }}" style="display:inline">
+        @csrf
+        <select name="locale" onchange="this.form.submit()" aria-label="Language">
+            <option value="de" @selected(app()->getLocale() === 'de')>Deutsch</option>
+            <option value="en" @selected(app()->getLocale() === 'en')>English</option>
+        </select>
+    </form>
+</div>
 <main class="container" style="max-width:560px">
     @if (session('status'))
         <div class="flash">{{ session('status') }}</div>

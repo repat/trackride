@@ -31,14 +31,14 @@ class AuthController extends Controller
         $credentials = $request->validated();
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'These credentials do not match our records.'])->onlyInput('email');
+            return back()->withErrors(['email' => __('ui.flash.credentials_mismatch')])->onlyInput('email');
         }
 
         $user = Auth::user();
         if (! $user->isActive()) {
             Auth::logout();
 
-            return back()->withErrors(['email' => 'This account is suspended.'])->onlyInput('email');
+            return back()->withErrors(['email' => __('ui.flash.account_suspended')])->onlyInput('email');
         }
 
         $request->session()->regenerate();
@@ -67,7 +67,7 @@ class AuthController extends Controller
         }
 
         // Generic response either way: never reveal whether the account exists.
-        return back()->with('status', 'If an account exists for that e-mail address, a password reset link has been sent.');
+        return back()->with('status', __('ui.flash.reset_link_sent_generic'));
     }
 
     public function showResetPassword(Request $request, string $token): View
@@ -88,7 +88,7 @@ class AuthController extends Controller
 
         $user = User::query()->where('email', $request->string('email')->toString())->first();
         if ($user !== null && ! $user->isActive()) {
-            throw ValidationException::withMessages(['email' => 'This account is suspended.']);
+            throw ValidationException::withMessages(['email' => __('ui.flash.account_suspended')]);
         }
 
         $response = Password::broker()->reset(
@@ -109,7 +109,7 @@ class AuthController extends Controller
                 ->withInput($request->except('password', 'password_confirmation'));
         }
 
-        return redirect()->route('login')->with('status', 'Your password has been reset. Sign in with the new password.');
+        return redirect()->route('login')->with('status', __('ui.flash.password_reset_done'));
     }
 
     public function logout(Request $request): RedirectResponse

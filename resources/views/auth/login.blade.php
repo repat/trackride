@@ -2,18 +2,18 @@
 
 @section('content')
 <div class="card">
-    <h1>TrackRide sign in</h1>
+    <h1>{{ __('ui.auth.sign_in_title') }}</h1>
     <form method="POST" action="{{ route('login.attempt') }}">
         @csrf
-        <label>E-mail
+        <label>{{ __('ui.auth.email') }}
             <input type="email" name="email" value="{{ old('email') }}" required autofocus>
         </label>
-        <label>Password
+        <label>{{ __('ui.auth.password') }}
             <input type="password" name="password" required>
         </label>
-        <label class="inline"><input type="checkbox" name="remember" value="1"> Remember me</label>
-        <div class="actions"><button type="submit">Sign in</button></div>
+        <label class="inline"><input type="checkbox" name="remember" value="1"> {{ __('ui.auth.remember_me') }}</label>
+        <div class="actions"><button type="submit">{{ __('ui.auth.sign_in') }}</button></div>
     </form>
-    <p><a href="{{ route('password.request') }}">Forgot your password?</a></p>
+    <p><a href="{{ route('password.request') }}">{{ __('ui.auth.forgot_password') }}</a></p>
 </div>
 @endsection

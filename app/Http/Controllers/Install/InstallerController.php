@@ -29,6 +29,6 @@ class InstallerController extends Controller
                 ->withInput($request->except(['admin_password', 'admin_password_confirmation', 'db_password']));
         }
 
-        return redirect()->route('login')->with('status', 'TrackRide is installed. Sign in with your administrator account.');
+        return redirect()->route('login')->with('status', __('ui.flash.installed'));
     }
 }

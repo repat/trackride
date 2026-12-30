@@ -12,10 +12,10 @@ enum VisibilityMode: string
     public function label(): string
     {
         return match ($this) {
-            self::Private => 'Private',
-            self::Queue => 'Queue',
-            self::Eta => 'ETA',
-            self::Live => 'Live',
+            self::Private => __('ui.visibility.private'),
+            self::Queue => __('ui.visibility.queue'),
+            self::Eta => __('ui.visibility.eta'),
+            self::Live => __('ui.visibility.live'),
         };
     }
 }

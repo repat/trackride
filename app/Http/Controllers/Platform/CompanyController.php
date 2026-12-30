@@ -16,7 +16,7 @@ class CompanyController extends Controller
         $company->update(['status' => 'suspended']);
         $this->audit->log('platform.company.suspended', $company, ['actor_role' => 'platform_admin'], $company->id);
 
-        return back()->with('status', 'Company suspended.');
+        return back()->with('status', __('ui.flash.company_suspended'));
     }
 
     public function reactivate(Company $company): RedirectResponse
@@ -24,6 +24,6 @@ class CompanyController extends Controller
         $company->update(['status' => 'active']);
         $this->audit->log('platform.company.reactivated', $company, ['actor_role' => 'platform_admin'], $company->id);
 
-        return back()->with('status', 'Company reactivated.');
+        return back()->with('status', __('ui.flash.company_reactivated'));
     }
 }

@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Audit log</h1>
+<h1>{{ __('ui.nav.audit_log') }}</h1>
 <div class="card">
 <table>
-    <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Subject</th></tr></thead>
+    <thead><tr><th>{{ __('ui.audit.when') }}</th><th>{{ __('ui.audit.actor') }}</th><th>{{ __('ui.audit.action') }}</th><th>{{ __('ui.audit.subject') }}</th></tr></thead>
     <tbody>
     @forelse ($events as $event)
         <tr>
@@ -14,7 +14,7 @@
             <td>{{ $event->subject_type ? class_basename($event->subject_type).' #'.$event->subject_id : '—' }}</td>
         </tr>
     @empty
-        <tr><td colspan="4">No audit events yet.</td></tr>
+        <tr><td colspan="4">{{ __('ui.audit.no_events') }}</td></tr>
     @endforelse
     </tbody>
 </table>

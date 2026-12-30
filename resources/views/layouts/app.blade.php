@@ -13,20 +13,27 @@
         <a class="brand" href="{{ auth()->user()?->isPlatformAdmin() ? route('platform.dashboard') : route('dashboard') }}">TrackRide</a>
         @auth
             @if (auth()->user()->isPlatformAdmin())
-                <a href="{{ route('platform.dashboard') }}">Companies</a>
+                <a href="{{ route('platform.dashboard') }}">{{ __('ui.nav.companies') }}</a>
             @else
-                <a href="{{ route('dashboard') }}">Dashboard</a>
-                <a href="{{ route('drivers.index') }}">Drivers</a>
-                <a href="{{ route('routes.index') }}">Routes</a>
-                <a href="{{ route('settings.index') }}">Settings</a>
+                <a href="{{ route('dashboard') }}">{{ __('ui.nav.dashboard') }}</a>
+                <a href="{{ route('drivers.index') }}">{{ __('ui.nav.drivers') }}</a>
+                <a href="{{ route('routes.index') }}">{{ __('ui.nav.routes') }}</a>
+                <a href="{{ route('settings.index') }}">{{ __('ui.nav.settings') }}</a>
                 @if (auth()->user()->isCompanyAdmin())
-                    <a href="{{ route('users.index') }}">Users</a>
-                    <a href="{{ route('audit.index') }}">Audit log</a>
+                    <a href="{{ route('users.index') }}">{{ __('ui.nav.users') }}</a>
+                    <a href="{{ route('audit.index') }}">{{ __('ui.nav.audit_log') }}</a>
                 @endif
             @endif
-            <form method="POST" action="{{ route('logout') }}">
+<form method="POST" action="{{ route('locale.update') }}" style="display:inline">
                 @csrf
-                <button type="submit" class="secondary small">Log out ({{ auth()->user()->name }})</button>
+                <select name="locale" onchange="this.form.submit()" aria-label="Language">
+                    <option value="de" @selected(app()->getLocale() === 'de')>Deutsch</option>
+                    <option value="en" @selected(app()->getLocale() === 'en')>English</option>
+                </select>
+            </form>
+                        <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="secondary small">{{ __('ui.nav.logout') }} ({{ auth()->user()->name }})</button>
             </form>
         @endauth
     </div>

@@ -13,11 +13,11 @@ enum RouteStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Draft => 'Draft',
-            self::Scheduled => 'Scheduled',
-            self::Active => 'Active',
-            self::Completed => 'Completed',
-            self::Cancelled => 'Cancelled',
+            self::Draft => __('ui.route_statuses.draft'),
+            self::Scheduled => __('ui.route_statuses.scheduled'),
+            self::Active => __('ui.route_statuses.active'),
+            self::Completed => __('ui.route_statuses.completed'),
+            self::Cancelled => __('ui.route_statuses.cancelled'),
         };
     }
 }

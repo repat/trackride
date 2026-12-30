@@ -45,7 +45,7 @@ class UserController extends Controller
 
         $this->audit->log('user.created', $user, ['role' => $user->role->value], $user->company_id);
 
-        return redirect()->route('users.index')->with('status', 'User created.');
+        return redirect()->route('users.index')->with('status', __('ui.flash.user_created'));
     }
 
     public function edit(User $user): View
@@ -74,7 +74,7 @@ class UserController extends Controller
             'status' => $target->status,
         ], $target->company_id);
 
-        return redirect()->route('users.index')->with('status', 'User updated.');
+        return redirect()->route('users.index')->with('status', __('ui.flash.user_updated'));
     }
 
     public function destroy(Request $request, User $user): RedirectResponse
@@ -91,7 +91,7 @@ class UserController extends Controller
         $target->delete();
         $this->audit->log('user.deleted', $target, null, $target->company_id);
 
-        return redirect()->route('users.index')->with('status', 'User deleted.');
+        return redirect()->route('users.index')->with('status', __('ui.flash.user_deleted'));
     }
 
     protected function resolveTarget(User $user): User

@@ -1,32 +1,32 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Routes</h1>
+<h1>{{ __('ui.nav.routes') }}</h1>
 <div class="card">
 <form method="GET" action="{{ route('routes.index') }}" class="form-grid">
-    <label>Date <input type="date" name="date" value="{{ request('date') }}"></label>
-    <label>Driver
+    <label>{{ __('ui.common.date') }} <input type="date" name="date" value="{{ request('date') }}"></label>
+    <label>{{ __('ui.dashboard.driver') }}
         <select name="driver_id">
-            <option value="">All</option>
+            <option value="">{{ __('ui.common.all') }}</option>
             @foreach ($drivers as $driver)
                 <option value="{{ $driver->id }}" @selected((string) request('driver_id') === (string) $driver->id)>{{ $driver->name }}</option>
             @endforeach
         </select>
     </label>
-    <label>Status
+    <label>{{ __('ui.dashboard.status') }}
         <select name="status">
-            <option value="">All</option>
+            <option value="">{{ __('ui.common.all') }}</option>
             @foreach (['draft', 'scheduled', 'active', 'completed', 'cancelled'] as $status)
                 <option value="{{ $status }}" @selected(request('status') === $status)>{{ \App\Enums\RouteStatus::from($status)->label() }}</option>
             @endforeach
         </select>
     </label>
-    <div><button type="submit">Filter</button> <a class="btn secondary" href="{{ route('routes.create') }}">New route</a></div>
+    <div><button type="submit">{{ __('ui.common.filter') }}</button> <a class="btn secondary" href="{{ route('routes.create') }}">{{ __('ui.routes.new_route') }}</a></div>
 </form>
 </div>
 <div class="card">
 <table>
-    <thead><tr><th>Date</th><th>Title</th><th>Driver</th><th>Status</th><th>Stops</th></tr></thead>
+    <thead><tr><th>{{ __('ui.common.date') }}</th><th>{{ __('ui.common.title') }}</th><th>{{ __('ui.dashboard.driver') }}</th><th>{{ __('ui.dashboard.status') }}</th><th>{{ __('ui.common.stops') }}</th></tr></thead>
     <tbody>
     @forelse ($routes as $route)
         <tr>
@@ -37,7 +37,7 @@
             <td>{{ $route->stops->count() }}</td>
         </tr>
     @empty
-        <tr><td colspan="5">No routes found.</td></tr>
+        <tr><td colspan="5">{{ __('ui.routes.no_routes_found') }}</td></tr>
     @endforelse
     </tbody>
 </table>

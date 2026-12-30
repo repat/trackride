@@ -25,7 +25,7 @@ class RouteQrMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your TrackRide route QR code',
+            subject: __('ui.emails.route_qr_subject'),
         );
     }
 

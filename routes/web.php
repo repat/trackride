@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DevicePairingController;
 use App\Http\Controllers\Admin\DriverController;
+use App\Http\Controllers\Admin\LocaleController;
 use App\Http\Controllers\Admin\RouteController;
 use App\Http\Controllers\Admin\RouteImportController;
 use App\Http\Controllers\Admin\SettingController;
@@ -31,6 +32,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::post('locale', [LocaleController::class, 'update'])->middleware('throttle:10,1')->name('locale.update');
 
 Route::middleware(['auth', 'installed', 'tenant.user'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');

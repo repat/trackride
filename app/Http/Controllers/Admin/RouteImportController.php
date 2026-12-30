@@ -59,10 +59,10 @@ class RouteImportController extends Controller
         } catch (\Throwable $e) {
             return back()
                 ->withErrors(['mail' => 'Sending the route QR e-mail failed: '.$e->getMessage()])
-                ->with('import_warning', 'The QR token remains valid — use Download QR Code as a fallback.');
+                ->with('import_warning', __('ui.flash.route_qr_warning'));
         }
 
-        return back()->with('status', 'Route QR e-mail sent to '.$driver->email.'.');
+        return back()->with('status', __('ui.flash.route_qr_sent', ['email' => $driver->email]));
     }
 
     public function revoke(Request $request, Route $route): RedirectResponse
@@ -72,7 +72,7 @@ class RouteImportController extends Controller
         $this->routeImport->revokeForRoute($route, 'manual');
         $request->session()->forget($this->sessionKey($route));
 
-        return back()->with('status', 'Route QR token revoked.');
+        return back()->with('status', __('ui.flash.route_qr_revoked'));
     }
 
     protected function ensureRawToken(Request $request, Route $route): string

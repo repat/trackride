@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Route QR code for {{ $route->driver?->name }}</h1>
+<h1>{{ __('ui.routes.qr_for') }} {{ $route->driver?->name }}</h1>
 
 @if (session('import_warning'))
     <div class="card" style="border-color:#f59e0b">{{ session('import_warning') }}</div>
@@ -24,7 +24,7 @@
     <div class="actions">
         <form method="POST" action="{{ route('routes.import_token.download', $route) }}">
             @csrf
-            <button type="submit">Download QR image</button>
+            <button type="submit">{{ __('ui.routes.download_qr') }}</button>
         </form>
         <form method="POST" action="{{ route('routes.import_token.email', $route) }}">
             @csrf

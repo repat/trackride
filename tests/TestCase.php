@@ -14,6 +14,13 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Existing suites assert English UI copy; localization tests switch explicitly.
+        app()->setLocale('en');
+    }
+
     protected function makeCompany(array $settings = []): Company
     {
         $company = Company::factory()->create();

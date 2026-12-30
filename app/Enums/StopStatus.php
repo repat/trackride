@@ -15,13 +15,13 @@ enum StopStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Pending => 'Pending',
-            self::EnRoute => 'En Route',
-            self::Arrived => 'Arrived',
-            self::InService => 'In Service',
-            self::Completed => 'Completed',
-            self::Skipped => 'Skipped',
-            self::Cancelled => 'Cancelled',
+            self::Pending => __('ui.statuses.pending'),
+            self::EnRoute => __('ui.statuses.en_route'),
+            self::Arrived => __('ui.statuses.arrived'),
+            self::InService => __('ui.statuses.in_service'),
+            self::Completed => __('ui.statuses.completed'),
+            self::Skipped => __('ui.statuses.skipped'),
+            self::Cancelled => __('ui.statuses.cancelled'),
         };
     }
 }

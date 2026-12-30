@@ -13,11 +13,11 @@ enum GeocodeStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::NotGeocoded => 'Not geocoded',
-            self::Geocoded => 'Geocoded',
-            self::Pinned => 'Pinned',
-            self::Manual => 'Manual',
-            self::Failed => 'Failed',
+            self::NotGeocoded => __('ui.geocode_statuses.not_geocoded'),
+            self::Geocoded => __('ui.geocode_statuses.geocoded'),
+            self::Pinned => __('ui.geocode_statuses.pinned'),
+            self::Manual => __('ui.geocode_statuses.manual'),
+            self::Failed => __('ui.geocode_statuses.failed'),
         };
     }
 }

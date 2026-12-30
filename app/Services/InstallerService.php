@@ -42,26 +42,26 @@ class InstallerService
         $checks = [];
         $checks['php'] = [
             'ok' => version_compare(PHP_VERSION, '8.3.0', '>='),
-            'detail' => 'PHP '.PHP_VERSION.' (requires >= 8.3)',
+            'detail' => __('ui.installer.php_version', ['version' => PHP_VERSION]),
         ];
 
         foreach (['pdo_mysql', 'mbstring', 'openssl', 'tokenizer', 'xml', 'ctype', 'json', 'fileinfo'] as $extension) {
             $checks['ext_'.$extension] = [
                 'ok' => extension_loaded($extension),
-                'detail' => "Extension {$extension}",
+                'detail' => __('ui.installer.extension_detail', ['name' => $extension]),
             ];
         }
 
         $checks['ext_gd_optional'] = [
             'ok' => extension_loaded('gd'),
-            'detail' => 'Extension gd (optional; enables PNG route-QR e-mails, SVG fallback otherwise)',
+            'detail' => __('ui.installer.gd_detail'),
         ];
 
         foreach (['storage', 'bootstrap/cache'] as $name) {
             $path = base_path($name);
             $checks['writable_'.str_replace('/', '_', $name)] = [
                 'ok' => is_dir($path) && is_writable($path),
-                'detail' => "Writable directory {$name}",
+                'detail' => __('ui.installer.writable_detail', ['name' => $name]),
             ];
         }
 
@@ -237,9 +237,9 @@ class InstallerService
         try {
             DB::connection()->getPdo();
 
-            return ['ok' => true, 'detail' => 'Database connection works'];
+            return ['ok' => true, 'detail' => __('ui.installer.database_ok')];
         } catch (\Throwable $e) {
-            return ['ok' => false, 'detail' => 'Database connection failed: '.$e->getMessage()];
+            return ['ok' => false, 'detail' => __('ui.installer.database_failed', ['message' => $e->getMessage()])];
         }
     }
 }

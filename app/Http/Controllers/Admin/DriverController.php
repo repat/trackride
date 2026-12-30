@@ -41,7 +41,7 @@ class DriverController extends Controller
         $driver = Driver::create($data);
         $this->audit->log('driver.created', $driver, null, $driver->company_id);
 
-        return redirect()->route('drivers.show', $driver)->with('status', 'Driver created.');
+        return redirect()->route('drivers.show', $driver)->with('status', __('ui.flash.driver_created'));
     }
 
     public function show(Driver $driver): View
@@ -70,7 +70,7 @@ class DriverController extends Controller
         $driver->update($data);
         $this->audit->log('driver.updated', $driver, null, $driver->company_id);
 
-        return redirect()->route('drivers.show', $driver)->with('status', 'Driver updated.');
+        return redirect()->route('drivers.show', $driver)->with('status', __('ui.flash.driver_updated'));
     }
 
     public function destroy(Driver $driver): RedirectResponse
@@ -79,7 +79,7 @@ class DriverController extends Controller
         $driver->delete();
         $this->audit->log('driver.deleted', $driver, null, $driver->company_id);
 
-        return redirect()->route('drivers.index')->with('status', 'Driver deleted.');
+        return redirect()->route('drivers.index')->with('status', __('ui.flash.driver_deleted'));
     }
 
     protected function linkableUsers(?Driver $excludeDriver = null)

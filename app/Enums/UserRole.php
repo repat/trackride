@@ -11,9 +11,9 @@ enum UserRole: string
     public function label(): string
     {
         return match ($this) {
-            self::PlatformAdmin => 'Platform Admin',
-            self::Admin => 'Admin',
-            self::Dispatcher => 'Dispatcher',
+            self::PlatformAdmin => __('ui.roles.platform_admin'),
+            self::Admin => __('ui.roles.admin'),
+            self::Dispatcher => __('ui.roles.dispatcher'),
         };
     }
 }

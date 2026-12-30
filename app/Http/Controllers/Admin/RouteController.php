@@ -66,7 +66,7 @@ class RouteController extends Controller
 
         $this->audit->log('route.created', $route, null, $route->company_id);
 
-        return redirect()->route('routes.show', $route)->with('status', 'Route created. Add stops now.');
+        return redirect()->route('routes.show', $route)->with('status', __('ui.flash.route_created'));
     }
 
     public function show(Route $route): View
@@ -109,7 +109,7 @@ class RouteController extends Controller
 
         $this->audit->log('route.updated', $route, null, $route->company_id);
 
-        return redirect()->route('routes.show', $route)->with('status', 'Route updated.');
+        return redirect()->route('routes.show', $route)->with('status', __('ui.flash.route_updated'));
     }
 
     public function destroy(Route $route): RedirectResponse
@@ -119,7 +119,7 @@ class RouteController extends Controller
         $this->routeImport->revokeForRoute($route, 'route_cancelled');
         $this->audit->log('route.cancelled', $route, null, $route->company_id);
 
-        return redirect()->route('routes.index')->with('status', 'Route cancelled.');
+        return redirect()->route('routes.index')->with('status', __('ui.flash.route_cancelled'));
     }
 
     public function start(Route $route): RedirectResponse
@@ -127,7 +127,7 @@ class RouteController extends Controller
         $this->authorize('update', $route);
         $this->routeProgress->startRoute($route);
 
-        return back()->with('status', 'Route started.');
+        return back()->with('status', __('ui.flash.route_started'));
     }
 
     public function end(Route $route): RedirectResponse
@@ -135,6 +135,6 @@ class RouteController extends Controller
         $this->authorize('update', $route);
         $this->routeProgress->endRoute($route);
 
-        return back()->with('status', 'Route completed.');
+        return back()->with('status', __('ui.flash.route_completed'));
     }
 }

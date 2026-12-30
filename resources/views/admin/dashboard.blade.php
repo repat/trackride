@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Today {{ now()->toDateString() }}</h1>
+<h1>{{ __('ui.dashboard.today') }} {{ now()->toDateString() }}</h1>
 
 <div class="grid">
     @forelse ($todayRoutes as $route)
@@ -10,29 +10,29 @@
             <div class="muted">{{ $route->driver?->name }} · {{ $route->stops->count() }} stops · <span class="badge">{{ $route->status->label() }}</span></div>
             <ul>
                 @foreach ($route->stops as $stop)
-                    <li>Stop {{ $stop->position }}: {{ $stop->customer_name }} — {{ $stop->status->label() }}</li>
+                    <li>{{ __('ui.stops.stop_label') }} {{ $stop->position }}: {{ $stop->customer_name }} — {{ $stop->status->label() }}</li>
                 @endforeach
             </ul>
         </div>
     @empty
-        <div class="card">No routes for today yet. <a href="{{ route('routes.create') }}">Create one</a>.</div>
+        <div class="card">{{ __('ui.dashboard.no_routes') }} <a href="{{ route('routes.create') }}">{{ __('ui.dashboard.create_one') }}</a>.</div>
     @endforelse
 </div>
 
 <div class="card">
-    <h2>Drivers</h2>
+    <h2>{{ __('ui.nav.drivers') }}</h2>
     <table>
-        <thead><tr><th>Driver</th><th>Status</th><th>Last location</th><th>Device seen</th></tr></thead>
+        <thead><tr><th>{{ __('ui.dashboard.driver') }}</th><th>{{ __('ui.dashboard.status') }}</th><th>{{ __('ui.dashboard.last_location') }}</th><th>{{ __('ui.dashboard.device_seen') }}</th></tr></thead>
         <tbody>
         @forelse ($drivers as $driver)
             <tr>
                 <td><a href="{{ route('drivers.show', $driver) }}">{{ $driver->name }}</a></td>
-                <td>{{ $driver->status }}</td>
+                <td>{{ __('ui.plain_status.'.$driver->status) }}</td>
                 <td>
                     @if ($driver->location)
                         {{ $driver->location->received_at?->diffForHumans() }}
                         @unless ($driver->location->isFresh())
-                            <span class="error">(stale)</span>
+                            <span class="error">{{ __('ui.dashboard.stale') }}</span>
                         @endunless
                     @else
                         —
@@ -41,7 +41,7 @@
                 <td>{{ $driver->devices->whereNull('revoked_at')->first()?->last_seen_at?->diffForHumans() ?? '—' }}</td>
             </tr>
         @empty
-            <tr><td colspan="4">No drivers yet.</td></tr>
+            <tr><td colspan="4">{{ __('ui.dashboard.no_drivers') }}</td></tr>
         @endforelse
         </tbody>
     </table>

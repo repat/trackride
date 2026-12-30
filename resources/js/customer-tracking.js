@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!root) return;
 
     const url = root.dataset.url;
+    let translations = {};
+    try { translations = JSON.parse(root.dataset.translations || '{}'); } catch { translations = {}; }
+    const tr = (key, fallback) => translations[key] ?? fallback;
     const tileUrl = root.dataset.tileUrl;
     let timer = null;
     let map = null;
@@ -18,14 +21,14 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const statusLabels = {
-            scheduled: 'Scheduled',
-            waiting: 'We are on our way later today',
-            en_route: 'Your appointment is next — driver is travelling to you',
-            arrived: 'Your driver has arrived',
-            completed: 'Completed',
-            skipped: 'Skipped',
-            cancelled: 'Cancelled',
-            expired: 'This link has expired',
+            scheduled: tr('scheduled', 'Scheduled'),
+            waiting: tr('waiting', 'We are on our way later today'),
+            en_route: tr('en_route', 'Your appointment is next — driver is travelling to you'),
+            arrived: tr('arrived', 'Your driver has arrived'),
+            completed: tr('completed', 'Completed'),
+            skipped: tr('skipped', 'Skipped'),
+            cancelled: tr('cancelled', 'Cancelled'),
+            expired: tr('expired', 'This link has expired'),
         };
 
         setText('tracking-status', statusLabels[data.status] ?? data.status);
@@ -33,13 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
         setText('tracking-queue', isFinal || data.stops_remaining === null || data.stops_remaining === undefined
             ? ''
             : data.stops_remaining === 0
-                ? 'You are next.'
-                : `${data.stops_remaining} appointment${data.stops_remaining === 1 ? '' : 's'} before yours.`);
+                ? tr('you_are_next', 'You are next.')
+                : data.stops_remaining === 1
+                    ? tr('before_one', '1 appointment before yours.')
+                    : tr('before_many', ':count appointments before yours.').replace(':count', data.stops_remaining));
         setText('tracking-eta', data.estimated_arrival
-            ? `Estimated arrival: ${new Date(data.estimated_arrival.earliest).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} – ${new Date(data.estimated_arrival.latest).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+            ? `${tr('eta_prefix', 'Estimated arrival:')} ${new Date(data.estimated_arrival.earliest).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} – ${new Date(data.estimated_arrival.latest).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
             : '');
         setText('tracking-updated', data.last_updated_at
-            ? `Last updated ${new Date(data.last_updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+            ? tr('last_updated', 'Last updated :time').replace(':time', new Date(data.last_updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }))
             : '');
 
         const mapBox = document.getElementById('tracking-map');

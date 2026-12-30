@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackRide — Arrival tracking that respects privacy</title>
+<meta name="description" content="TrackRide gives customers a clear, privacy-preserving estimate of when a mobile employee will arrive — without exposing the employee's full route or other customers' locations.">
+<link rel="icon" href="assets/trackride-icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --teal: #0d9488;
+    --navy: #18354a;
+    --ink: #1f2937;
+    --muted: #5b6b7a;
+    --line: #e3e8ee;
+    --bg: #f7f9fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 1.25rem; }
+  header.site {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0; gap: 1rem; flex-wrap: wrap;
+  }
+  .logo img { height: 44px; width: auto; display: block; }
+  nav a { color: var(--navy); text-decoration: none; font-weight: 600; margin-left: 1.25rem; }
+  nav a:hover { color: var(--teal); }
+  .hero {
+    text-align: center;
+    padding: 4.5rem 0 3rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 0 auto 1rem;
+    max-width: 820px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .accent { color: var(--teal); }
+  .hero p.lead {
+    font-size: 1.2rem; color: var(--muted);
+    max-width: 680px; margin: 0 auto 2rem;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--teal); color: #fff;
+    padding: 0.8rem 1.6rem; border-radius: 10px;
+    font-weight: 700; text-decoration: none; font-size: 1.05rem;
+  }
+  .btn:hover { background: #0b7c72; }
+  .btn.secondary { background: #fff; color: var(--navy); border: 1px solid var(--line); margin-left: 0.5rem; }
+  .btn.secondary:hover { border-color: var(--teal); color: var(--teal); }
+  section { padding: 2.5rem 0; }
+  section h2 {
+    color: var(--navy); font-size: 1.6rem; margin: 0 0 1rem;
+    letter-spacing: -0.01em;
+  }
+  section p { color: var(--muted); max-width: 760px; }
+  .grid {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin-top: 1.25rem;
+  }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+  }
+  .card h3 { margin: 0 0 0.5rem; color: var(--navy); font-size: 1.1rem; }
+  .card p { margin: 0; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--teal); color: #fff; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  ul.tight { margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+  ul.tight li { margin-bottom: 0.4rem; }
+  .privacy { background: var(--navy); color: #e8eef4; border-radius: 18px; padding: 2.25rem; }
+  .privacy h2 { color: #fff; }
+  .privacy p, .privacy ul.tight { color: #c3d2df; }
+  .privacy strong { color: #fff; }
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 2rem 0 2.5rem; margin-top: 1rem;
+    color: var(--muted); font-size: 0.95rem;
+  }
+  .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 0 2rem; }
+    .privacy { padding: 1.5rem; }
+    nav a { margin-left: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="TrackRide home">
+      <img src="assets/trackride-logo.svg" alt="TrackRide" width="600" height="128">
+    </a>
+    <nav aria-label="Main">
+      <a href="#how-it-works">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/repat/trackride" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Let customers know when you&rsquo;ll arrive — <span class="accent">without showing them everyone else&rsquo;s route</span></h1>
+      <p class="lead">
+        TrackRide is a lightweight tracking system for small businesses that send employees to
+        customer locations during the day: home care, tradespeople, mobile services and local deliveries.
+        Customers get a private link to <strong>their own</strong> appointment — never the driver&rsquo;s
+        full route, address book, or live trail.
+      </p>
+      <p>
+        <a class="btn" href="https://github.com/repat/trackride" target="_blank" rel="noopener">View the project on GitHub</a>
+        <a class="btn secondary" href="#how-it-works">How it works</a>
+      </p>
+    </div>
+
+    <section aria-labelledby="problem-heading">
+      <h2 id="problem-heading">The problem</h2>
+      <p>
+        Many small businesses can&rsquo;t justify a full fleet-management platform — yet their customers
+        are left at home not knowing whether the technician is ten minutes or two hours away.
+        TrackRide closes that gap with the simplest possible setup: a dispatcher interface, a driver
+        phone app, and a tracking page per customer.
+      </p>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Dispatcher plans the day</h3>
+          <p>
+            Create a route and add stops in order. TrackRide generates a unique tracking link for
+            every customer — ready to share by WhatsApp, e-mail or SMS, no account needed on their side.
+          </p>
+        </div>
+        <div class="card">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Driver runs the route</h3>
+          <p>
+            The driver pairs their phone once by QR code, then works through the stops:
+            open navigation, mark arrived, completed or skipped. Location is reported only
+            while a route is running.
+          </p>
+        </div>
+        <div class="card">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Customer follows along</h3>
+          <p>
+            Each customer sees only their own status: how many appointments are ahead of theirs,
+            an estimated arrival window — and the driver&rsquo;s live position only while the
+            driver is actually travelling to them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-heading">
+      <div class="privacy">
+        <h2 id="privacy-heading">Private by design</h2>
+        <p>
+          Privacy is the core of TrackRide, not an add-on. Companies choose how much a customer may see:
+        </p>
+        <ul class="tight">
+          <li><strong>Queue</strong> — the customer sees their appointment status and how many stops are ahead.</li>
+          <li><strong>ETA</strong> — plus an estimated arrival window, shown as a range rather than false precision.</li>
+          <li><strong>Live</strong> — the exact driver position, only while travelling to that customer, and revoked automatically on arrival.</li>
+        </ul>
+        <p>
+          The restriction is enforced on the server: unauthorized coordinates are never sent to the
+          browser in the first place. Links expire, can be revoked, and location history is kept
+          only if the company explicitly enables it.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="tech-heading">
+      <h2 id="tech-heading">Built for small businesses</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Cheap to host</h3>
+          <p>
+            Plain PHP + MySQL/MariaDB on ordinary shared hosting — no Redis, no queues, no WebSocket
+            servers, no paid services. Installs from a release ZIP through a browser installer.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Works on inexpensive phones</h3>
+          <p>
+            The driver app is built for low-cost Android devices: large buttons, minimal setup,
+            QR pairing, external navigation handoff, and offline queuing when coverage drops.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Open source</h3>
+          <p>
+            TrackRide is free and open source (MIT). Self-host it for your own company today,
+            or use a managed instance later — one codebase serves both.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-inner">
+    <span>TrackRide · trackri.de</span>
+    <span>
+      <a href="https://github.com/repat/trackride" target="_blank" rel="noopener">GitHub</a>
+      · MIT-licensed open source
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -22,6 +22,10 @@ class DashboardController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('admin.dashboard', compact('todayRoutes', 'drivers'));
+        $dateFormat = app()->getLocale() === 'de' ? 'l, j. F Y' : 'l, j F Y';
+        $todayLabel = now()->translatedFormat($dateFormat);
+        $todayStopsCount = $todayRoutes->sum(fn (Route $route) => $route->stops->count());
+
+        return view('admin.dashboard', compact('todayRoutes', 'drivers', 'todayLabel', 'todayStopsCount'));
     }
 }

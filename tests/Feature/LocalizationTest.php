@@ -48,7 +48,7 @@ class LocalizationTest extends TestCase
         $this->actingAs($admin)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Heute')
+            ->assertSee('Routen heute')
             ->assertSee('Fahrer');
     }
 
@@ -62,7 +62,7 @@ class LocalizationTest extends TestCase
             ->withSession(['locale' => 'en'])
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Today');
+            ->assertSee('routes today');
     }
 
     public function test_german_validation_message_and_attribute(): void

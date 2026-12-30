@@ -1,22 +1,56 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>{{ __('ui.dashboard.today') }} {{ now()->toDateString() }}</h1>
-
-<div class="grid">
-    @forelse ($todayRoutes as $route)
-        <div class="card">
-            <strong><a href="{{ route('routes.show', $route) }}">{{ $route->title ?: 'Route #'.$route->id }}</a></strong>
-            <div class="muted">{{ $route->driver?->name }} · {{ $route->stops->count() }} stops · <span class="badge">{{ $route->status->label() }}</span></div>
-            <ul>
-                @foreach ($route->stops as $stop)
-                    <li>{{ __('ui.stops.stop_label') }} {{ $stop->position }}: {{ $stop->customer_name }} — {{ $stop->status->label() }}</li>
-                @endforeach
-            </ul>
+<div class="dashboard-hero">
+    <div>
+        <div class="hero-date">{{ $todayLabel }}</div>
+        <div class="hero-summary">
+            {{ __('ui.dashboard.routes_today', ['count' => $todayRoutes->count()]) }}
+            ·
+            {{ __('ui.dashboard.stops_today', ['count' => $todayStopsCount]) }}
         </div>
-    @empty
-        <div class="card">{{ __('ui.dashboard.no_routes') }} <a href="{{ route('routes.create') }}">{{ __('ui.dashboard.create_one') }}</a>.</div>
-    @endforelse
+    </div>
+    <a class="btn hero-action" href="{{ route('routes.create') }}">{{ __('ui.routes.new_route') }}</a>
+</div>
+
+<div class="card">
+    <h2>{{ __('ui.dashboard.routes_heading') }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ __('ui.dashboard.route') }}</th>
+                <th>{{ __('ui.dashboard.driver') }}</th>
+                <th>{{ __('ui.dashboard.status') }}</th>
+                <th>{{ __('ui.dashboard.stops') }}</th>
+                <th>{{ __('ui.dashboard.progress') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        @forelse ($todayRoutes as $route)
+            @php($completedCount = $route->stops->filter(fn ($stop) => $stop->status === \App\Enums\StopStatus::COMPLETED)->count())
+            @php($totalStops = $route->stops->count())
+            <tr>
+                <td><a href="{{ route('routes.show', $route) }}">{{ $route->title ?: 'Route #'.$route->id }}</a></td>
+                <td>{{ $route->driver?->name }}</td>
+                <td><span class="badge">{{ $route->status->label() }}</span></td>
+                <td>{{ $totalStops }}</td>
+                <td>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ $totalStops > 0 ? (int) round($completedCount / $totalStops * 100) : 0 }}%"></div>
+                    </div>
+                    <span class="muted">{{ $completedCount }} / {{ $totalStops }}</span>
+                </td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="5">
+                    {{ __('ui.dashboard.no_routes') }}
+                    <a href="{{ route('routes.create') }}">{{ __('ui.dashboard.create_one') }}</a>.
+                </td>
+            </tr>
+        @endforelse
+        </tbody>
+    </table>
 </div>
 
 <div class="card">

@@ -27,6 +27,11 @@ return [
         'confirm_new_password' => 'Confirm new password',
     ],
     'dashboard' => [
+        'routes_today' => ':count routes today',
+        'stops_today' => ':count stops today',
+        'routes_heading' => "Today's routes",
+        'progress' => 'Progress',
+        'route' => 'Route',
         'today' => 'Today',
         'stops' => 'stops',
         'no_routes' => 'No routes for today yet.',

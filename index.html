@@ -121,9 +121,13 @@
       <img src="assets/trackride-logo.svg" alt="TrackRide" width="600" height="128">
     </a>
     <nav aria-label="Main">
-      <a href="#how-it-works">How it works</a>
-      <a href="#privacy">Privacy</a>
+      <a href="#how-it-works" data-i18n="nav.how">How it works</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="https://github.com/repat/trackride" target="_blank" rel="noopener">GitHub</a>
+      <select id="lang-select" aria-label="Language" style="margin-left:1.25rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:600;color:var(--navy);background:#fff">
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+      </select>
     </nav>
   </div>
 </header>
@@ -131,22 +135,22 @@
 <main>
   <div class="wrap">
     <div class="hero">
-      <h1>Let customers know when you&rsquo;ll arrive — <span class="accent">without showing them everyone else&rsquo;s route</span></h1>
-      <p class="lead">
+      <h1 data-i18n="hero.title">Let customers know when you&rsquo;ll arrive — <span class="accent">without showing them everyone else&rsquo;s route</span></h1>
+      <p class="lead" data-i18n="hero.lead">
         TrackRide is a lightweight tracking system for small businesses that send employees to
         customer locations during the day: home care, tradespeople, mobile services and local deliveries.
         Customers get a private link to <strong>their own</strong> appointment — never the driver&rsquo;s
         full route, address book, or live trail.
       </p>
       <p>
-        <a class="btn" href="https://github.com/repat/trackride" target="_blank" rel="noopener">View the project on GitHub</a>
-        <a class="btn secondary" href="#how-it-works">How it works</a>
+        <a class="btn" href="https://github.com/repat/trackride" target="_blank" rel="noopener" data-i18n="cta.github">View the project on GitHub</a>
+        <a class="btn secondary" href="#how-it-works" data-i18n="nav.how">How it works</a>
       </p>
     </div>
 
     <section aria-labelledby="problem-heading">
-      <h2 id="problem-heading">The problem</h2>
-      <p>
+      <h2 id="problem-heading" data-i18n="problem.title">The problem</h2>
+      <p data-i18n="problem.text">
         Many small businesses can&rsquo;t justify a full fleet-management platform — yet their customers
         are left at home not knowing whether the technician is ten minutes or two hours away.
         TrackRide closes that gap with the simplest possible setup: a dispatcher interface, a driver
@@ -155,20 +159,20 @@
     </section>
 
     <section id="how-it-works" aria-labelledby="how-heading">
-      <h2 id="how-heading">How it works</h2>
+      <h2 id="how-heading" data-i18n="how.title">How it works</h2>
       <div class="grid">
         <div class="card">
           <span class="step-num" aria-hidden="true">1</span>
-          <h3>Dispatcher plans the day</h3>
-          <p>
+          <h3 data-i18n="step1.title">Dispatcher plans the day</h3>
+          <p data-i18n="step1.text">
             Create a route and add stops in order. TrackRide generates a unique tracking link for
             every customer — ready to share by WhatsApp, e-mail or SMS, no account needed on their side.
           </p>
         </div>
         <div class="card">
           <span class="step-num" aria-hidden="true">2</span>
-          <h3>Driver runs the route</h3>
-          <p>
+          <h3 data-i18n="step2.title">Driver runs the route</h3>
+          <p data-i18n="step2.text">
             The driver pairs their phone once by QR code, then works through the stops:
             open navigation, mark arrived, completed or skipped. Location is reported only
             while a route is running.
@@ -176,8 +180,8 @@
         </div>
         <div class="card">
           <span class="step-num" aria-hidden="true">3</span>
-          <h3>Customer follows along</h3>
-          <p>
+          <h3 data-i18n="step3.title">Customer follows along</h3>
+          <p data-i18n="step3.text">
             Each customer sees only their own status: how many appointments are ahead of theirs,
             an estimated arrival window — and the driver&rsquo;s live position only while the
             driver is actually travelling to them.
@@ -187,35 +191,35 @@
     </section>
 
     <section aria-labelledby="shots-heading">
-      <h2 id="shots-heading">See it in action</h2>
+      <h2 id="shots-heading" data-i18n="shots.title">See it in action</h2>
       <div class="grid shots">
         <figure>
           <img src="assets/screenshots/dashboard.jpg" alt="Dispatcher dashboard showing today's route with three stops and the driver's status" loading="lazy" width="1470" height="771">
-          <figcaption><strong>Dispatcher dashboard</strong> — today&rsquo;s routes and drivers at a glance.</figcaption>
+          <figcaption data-i18n="shot1.cap"><strong>Dispatcher dashboard</strong> — today&rsquo;s routes and drivers at a glance.</figcaption>
         </figure>
         <figure>
           <img src="assets/screenshots/route-pin-map.jpg" alt="Route stop editor with a map for placing the stop pin by clicking" loading="lazy" width="1470" height="771">
-          <figcaption><strong>Planning stops</strong> — pin the exact location on the map when address search isn&rsquo;t available.</figcaption>
+          <figcaption data-i18n="shot2.cap"><strong>Planning stops</strong> — pin the exact location on the map when address search isn&rsquo;t available.</figcaption>
         </figure>
         <figure>
           <img src="assets/screenshots/customer-live.jpg" alt="Customer tracking page showing the driver travelling to them on a live map" loading="lazy" width="1470" height="715">
-          <figcaption><strong>What the customer sees</strong> — live position only while the driver is travelling to them.</figcaption>
+          <figcaption data-i18n="shot3.cap"><strong>What the customer sees</strong> — live position only while the driver is travelling to them.</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="privacy" aria-labelledby="privacy-heading">
       <div class="privacy">
-        <h2 id="privacy-heading">Private by design</h2>
-        <p>
+        <h2 id="privacy-heading" data-i18n="privacy.title">Private by design</h2>
+        <p data-i18n="privacy.intro">
           Privacy is the core of TrackRide, not an add-on. Companies choose how much a customer may see:
         </p>
         <ul class="tight">
-          <li><strong>Queue</strong> — the customer sees their appointment status and how many stops are ahead.</li>
-          <li><strong>ETA</strong> — plus an estimated arrival window, shown as a range rather than false precision.</li>
-          <li><strong>Live</strong> — the exact driver position, only while travelling to that customer, and revoked automatically on arrival.</li>
+          <li data-i18n="privacy.queue"><strong>Queue</strong> — the customer sees their appointment status and how many stops are ahead.</li>
+          <li data-i18n="privacy.eta"><strong>ETA</strong> — plus an estimated arrival window, shown as a range rather than false precision.</li>
+          <li data-i18n="privacy.live"><strong>Live</strong> — the exact driver position, only while travelling to that customer, and revoked automatically on arrival.</li>
         </ul>
-        <p>
+        <p data-i18n="privacy.outro">
           The restriction is enforced on the server: unauthorized coordinates are never sent to the
           browser in the first place. Links expire, can be revoked, and location history is kept
           only if the company explicitly enables it.
@@ -224,25 +228,25 @@
     </section>
 
     <section aria-labelledby="tech-heading">
-      <h2 id="tech-heading">Built for small businesses</h2>
+      <h2 id="tech-heading" data-i18n="tech.title">Built for small businesses</h2>
       <div class="grid">
         <div class="card">
-          <h3>Cheap to host</h3>
-          <p>
+          <h3 data-i18n="tech.host.title">Cheap to host</h3>
+          <p data-i18n="tech.host.text">
             Plain PHP + MySQL/MariaDB on ordinary shared hosting — no Redis, no queues, no WebSocket
             servers, no paid services. Installs from a release ZIP through a browser installer.
           </p>
         </div>
         <div class="card">
-          <h3>Works on inexpensive phones</h3>
-          <p>
+          <h3 data-i18n="tech.phone.title">Works on inexpensive phones</h3>
+          <p data-i18n="tech.phone.text">
             The driver app is built for low-cost Android devices: large buttons, minimal setup,
             QR pairing, external navigation handoff, and offline queuing when coverage drops.
           </p>
         </div>
         <div class="card">
-          <h3>Open source</h3>
-          <p>
+          <h3 data-i18n="tech.oss.title">Open source</h3>
+          <p data-i18n="tech.oss.text">
             TrackRide is free and open source (MIT). Self-host it for your own company today,
             or use a managed instance later — one codebase serves both.
           </p>
@@ -257,10 +261,34 @@
     <span>TrackRide · trackri.de</span>
     <span>
       <a href="https://github.com/repat/trackride" target="_blank" rel="noopener">GitHub</a>
-      · MIT-licensed open source
+      <span data-i18n="footer.mit">· MIT-licensed open source</span>
     </span>
   </div>
 </footer>
 
+
+<script>
+(function () {
+  var I18N = {"en": {"meta_description": "TrackRide gives customers a clear, privacy-preserving estimate of when a mobile employee will arrive — without exposing the employee's full route or other customers' locations.", "nav.how": "How it works", "nav.privacy": "Privacy", "hero.title": "Let customers know when you&rsquo;ll arrive — <span class=\"accent\">without showing them everyone else&rsquo;s route</span>", "hero.lead": "TrackRide is a lightweight tracking system for small businesses that send employees to customer locations during the day: home care, tradespeople, mobile services and local deliveries. Customers get a private link to <strong>their own</strong> appointment — never the driver&rsquo;s full route, address book, or live trail.", "cta.github": "View the project on GitHub", "problem.title": "The problem", "problem.text": "Many small businesses can&rsquo;t justify a full fleet-management platform — yet their customers are left at home not knowing whether the technician is ten minutes or two hours away. TrackRide closes that gap with the simplest possible setup: a dispatcher interface, a driver phone app, and a tracking page per customer.", "how.title": "How it works", "step1.title": "Dispatcher plans the day", "step1.text": "Create a route and add stops in order. TrackRide generates a unique tracking link for every customer — ready to share by WhatsApp, e-mail or SMS, no account needed on their side.", "step2.title": "Driver runs the route", "step2.text": "The driver pairs their phone once by QR code, then works through the stops: open navigation, mark arrived, completed or skipped. Location is reported only while a route is running.", "step3.title": "Customer follows along", "step3.text": "Each customer sees only their own status: how many appointments are ahead of theirs, an estimated arrival window — and the driver&rsquo;s live position only while the driver is actually travelling to them.", "shots.title": "See it in action", "shot1.cap": "<strong>Dispatcher dashboard</strong> — today&rsquo;s routes and drivers at a glance.", "shot2.cap": "<strong>Planning stops</strong> — pin the exact location on the map when address search isn&rsquo;t available.", "shot3.cap": "<strong>What the customer sees</strong> — live position only while the driver is travelling to them.", "privacy.title": "Private by design", "privacy.intro": "Privacy is the core of TrackRide, not an add-on. Companies choose how much a customer may see:", "privacy.queue": "<strong>Queue</strong> — the customer sees their appointment status and how many stops are ahead.", "privacy.eta": "<strong>ETA</strong> — plus an estimated arrival window, shown as a range rather than false precision.", "privacy.live": "<strong>Live</strong> — the exact driver position, only while travelling to that customer, and revoked automatically on arrival.", "privacy.outro": "The restriction is enforced on the server: unauthorized coordinates are never sent to the browser in the first place. Links expire, can be revoked, and location history is kept only if the company explicitly enables it.", "tech.title": "Built for small businesses", "tech.host.title": "Cheap to host", "tech.host.text": "Plain PHP + MySQL/MariaDB on ordinary shared hosting — no Redis, no queues, no WebSocket servers, no paid services. Installs from a release ZIP through a browser installer.", "tech.phone.title": "Works on inexpensive phones", "tech.phone.text": "The driver app is built for low-cost Android devices: large buttons, minimal setup, QR pairing, external navigation handoff, and offline queuing when coverage drops.", "tech.oss.title": "Open source", "tech.oss.text": "TrackRide is free and open source (MIT). Self-host it for your own company today, or use a managed instance later — one codebase serves both.", "footer.mit": "· MIT-licensed open source"}, "de": {"meta_description": "TrackRide gibt Kunden eine klare, datenschutzfreundliche Einschätzung, wann ein Mitarbeiter eintrifft — ohne die vollständige Route oder Standorte anderer Kunden offenzulegen.", "nav.how": "So funktioniert’s", "nav.privacy": "Datenschutz", "hero.title": "Lassen Sie Ihre Kunden wissen, wann Sie ankommen — <span class=\"accent\">ohne ihnen die Route aller anderen zu zeigen</span>", "hero.lead": "TrackRide ist ein leichtes Tracking-System für kleine Unternehmen, die Mitarbeiter tagsüber zu Kunden schicken: Pflege, Handwerk, mobile Dienstleistungen und lokale Lieferungen. Kunden erhalten einen privaten Link zu <strong>ihrem eigenen</strong> Termin — niemals zur vollständigen Route des Fahrers, zum Adressbuch oder zum Live-Verlauf.", "cta.github": "Projekt auf GitHub ansehen", "problem.title": "Das Problem", "problem.text": "Viele kleine Unternehmen können sich keine vollständige Flottenmanagement-Plattform leisten — ihre Kunden warten zu Hause und wissen nicht, ob der Techniker in zehn Minuten oder in zwei Stunden da ist. TrackRide schließt diese Lücke mit dem einfachsten Setup: eine Disponenten-Oberfläche, eine Fahrer-App und eine Tracking-Seite pro Kunde.", "how.title": "So funktioniert’s", "step1.title": "Der Disponent plant den Tag", "step1.text": "Erstellen Sie eine Route und fügen Sie Stops in der Reihenfolge hinzu. TrackRide erzeugt für jeden Kunden einen eindeutigen Tracking-Link — bereit zum Teilen per WhatsApp, E-Mail oder SMS, ohne dass auf Kundenseite ein Konto nötig ist.", "step2.title": "Der Fahrer fährt die Route", "step2.text": "Der Fahrer koppelt sein Telefon einmal per QR-Code und arbeitet dann die Stops ab: Navigation öffnen, als angekommen, abgeschlossen oder übersprungen markieren. Der Standort wird nur während einer laufenden Route gemeldet.", "step3.title": "Der Kunde verfolgt den Termin", "step3.text": "Jeder Kunde sieht nur seinen eigenen Status: wie viele Termine vor seinem liegen, ein geschätztes Ankunftsfenster — und die Live-Position des Fahrers nur, während dieser tatsächlich zu ihm unterwegs ist.", "shots.title": "Live erleben", "shot1.cap": "<strong>Disponenten-Übersicht</strong> — die Routen und Fahrer von heute auf einen Blick.", "shot2.cap": "<strong>Stops planen</strong> — den genauen Standort auf der Karte setzen, wenn die Adresssuche nicht verfügbar ist.", "shot3.cap": "<strong>Was der Kunde sieht</strong> — Live-Position nur, während der Fahrer zu ihm unterwegs ist.", "privacy.title": "Privatsphäre per Design", "privacy.intro": "Privatsphäre ist der Kern von TrackRide, kein Zusatzfeature. Unternehmen wählen, wie viel ein Kunde sehen darf:", "privacy.queue": "<strong>Warteschlange</strong> — der Kunde sieht seinen Terminstatus und wie viele Stops vor ihm liegen.", "privacy.eta": "<strong>ETA</strong> — plus ein geschätztes Ankunftsfenster, als Spanne gezeigt statt mit falscher Genauigkeit.", "privacy.live": "<strong>Live</strong> — die genaue Fahrerposition, nur während der Fahrt zu diesem Kunden, und automatisch widerrufen bei Ankunft.", "privacy.outro": "Die Einschränkung wird serverseitig durchgesetzt: Nicht autorisierte Koordinaten werden gar nicht erst an den Browser gesendet. Links laufen ab, können widerrufen werden, und der Standortverlauf wird nur gespeichert, wenn das Unternehmen dies ausdrücklich aktiviert.", "tech.title": "Gebaut für kleine Unternehmen", "tech.host.title": "Günstig zu hosten", "tech.host.text": "Reines PHP + MySQL/MariaDB auf normalem Shared Hosting — kein Redis, keine Queues, keine WebSocket-Server, keine kostenpflichtigen Dienste. Installation aus einem Release-ZIP über einen Browser-Installer.", "tech.phone.title": "Läuft auf günstigen Handys", "tech.phone.text": "Die Fahrer-App ist für kostengünstige Android-Geräte gebaut: große Schaltflächen, minimale Einrichtung, QR-Kopplung, Übergabe an die Navigation und Offline-Warteschlange bei schlechter Abdeckung.", "tech.oss.title": "Open Source", "tech.oss.text": "TrackRide ist freie Open-Source-Software (MIT). Hosten Sie es heute für Ihr eigenes Unternehmen selbst, oder nutzen Sie später eine verwaltete Instanz — ein Codebase für beides.", "footer.mit": "· MIT-lizenzierte Open-Source-Software"}};
+  var select = document.getElementById('lang-select');
+  function apply(lang) {
+    if (!I18N[lang]) lang = 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+    });
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && I18N[lang].meta_description) meta.setAttribute('content', I18N[lang].meta_description);
+    if (select) select.value = lang;
+    try { localStorage.setItem('trackride-lang', lang); } catch (e) {}
+  }
+  if (select) select.addEventListener('change', function () { apply(select.value); });
+  var initial = null;
+  try { initial = localStorage.getItem('trackride-lang'); } catch (e) {}
+  if (!initial) initial = (navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+  apply(initial);
+})();
+</script>
 </body>
 </html>

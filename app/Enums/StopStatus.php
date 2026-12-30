@@ -4,24 +4,24 @@ namespace App\Enums;
 
 enum StopStatus: string
 {
-    case Pending = 'pending';
-    case EnRoute = 'en_route';
-    case Arrived = 'arrived';
-    case InService = 'in_service';
-    case Completed = 'completed';
-    case Skipped = 'skipped';
-    case Cancelled = 'cancelled';
+    case PENDING = 'pending';
+    case EN_ROUTE = 'en_route';
+    case ARRIVED = 'arrived';
+    case IN_SERVICE = 'in_service';
+    case COMPLETED = 'completed';
+    case SKIPPED = 'skipped';
+    case CANCELLED = 'cancelled';
 
     public function label(): string
     {
         return match ($this) {
-            self::Pending => __('ui.statuses.pending'),
-            self::EnRoute => __('ui.statuses.en_route'),
-            self::Arrived => __('ui.statuses.arrived'),
-            self::InService => __('ui.statuses.in_service'),
-            self::Completed => __('ui.statuses.completed'),
-            self::Skipped => __('ui.statuses.skipped'),
-            self::Cancelled => __('ui.statuses.cancelled'),
+            self::PENDING => __('ui.statuses.pending'),
+            self::EN_ROUTE => __('ui.statuses.en_route'),
+            self::ARRIVED => __('ui.statuses.arrived'),
+            self::IN_SERVICE => __('ui.statuses.in_service'),
+            self::COMPLETED => __('ui.statuses.completed'),
+            self::SKIPPED => __('ui.statuses.skipped'),
+            self::CANCELLED => __('ui.statuses.cancelled'),
         };
     }
 }

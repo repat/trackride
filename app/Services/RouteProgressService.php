@@ -23,17 +23,17 @@ class RouteProgressService
 
             $fresh = Route::query()->whereKey($route->id)->lockForUpdate()->firstOrFail();
 
-            if ($fresh->status === RouteStatus::Active) {
+            if ($fresh->status === RouteStatus::ACTIVE) {
                 return $fresh;
             }
 
-            if (! in_array($fresh->status, [RouteStatus::Draft, RouteStatus::Scheduled], true)) {
+            if (! in_array($fresh->status, [RouteStatus::DRAFT, RouteStatus::SCHEDULED], true)) {
                 throw new ConflictHttpException('Route cannot be started from its current status.');
             }
 
             $anotherActive = Route::query()
                 ->where('driver_id', $driver->id)
-                ->where('status', RouteStatus::Active)
+                ->where('status', RouteStatus::ACTIVE)
                 ->whereKeyNot($fresh->id)
                 ->exists();
 
@@ -42,7 +42,7 @@ class RouteProgressService
             }
 
             $fresh->forceFill([
-                'status' => RouteStatus::Active,
+                'status' => RouteStatus::ACTIVE,
                 'started_at' => $fresh->started_at ?? now(),
             ])->save();
 
@@ -57,12 +57,12 @@ class RouteProgressService
         return DB::transaction(function () use ($route) {
             $fresh = Route::query()->whereKey($route->id)->lockForUpdate()->firstOrFail();
 
-            if ($fresh->status === RouteStatus::Completed) {
+            if ($fresh->status === RouteStatus::COMPLETED) {
                 return $fresh;
             }
 
             $fresh->forceFill([
-                'status' => RouteStatus::Completed,
+                'status' => RouteStatus::COMPLETED,
                 'completed_at' => $fresh->completed_at ?? now(),
             ])->save();
 
@@ -75,10 +75,10 @@ class RouteProgressService
     public function transitionStop(Stop $stop, string $action, ?DriverDevice $device = null): Stop
     {
         $transitions = [
-            'depart' => [StopStatus::EnRoute, [StopStatus::Pending]],
-            'arrive' => [StopStatus::Arrived, [StopStatus::EnRoute]],
-            'complete' => [StopStatus::Completed, [StopStatus::Arrived, StopStatus::InService]],
-            'skip' => [StopStatus::Skipped, [StopStatus::Pending, StopStatus::EnRoute]],
+            'depart' => [StopStatus::EN_ROUTE, [StopStatus::PENDING]],
+            'arrive' => [StopStatus::ARRIVED, [StopStatus::EN_ROUTE]],
+            'complete' => [StopStatus::COMPLETED, [StopStatus::ARRIVED, StopStatus::IN_SERVICE]],
+            'skip' => [StopStatus::SKIPPED, [StopStatus::PENDING, StopStatus::EN_ROUTE]],
         ];
 
         if (! isset($transitions[$action])) {
@@ -104,13 +104,13 @@ class RouteProgressService
                 'acted_by_device_id' => $device?->id ?? $fresh->acted_by_device_id,
             ];
 
-            if ($target === StopStatus::Arrived) {
+            if ($target === StopStatus::ARRIVED) {
                 $updates['arrived_at'] = now();
             }
-            if ($target === StopStatus::Completed) {
+            if ($target === StopStatus::COMPLETED) {
                 $updates['completed_at'] = now();
             }
-            if ($target === StopStatus::Skipped) {
+            if ($target === StopStatus::SKIPPED) {
                 $updates['skipped_at'] = now();
             }
 
@@ -134,7 +134,7 @@ class RouteProgressService
 
             $pending = Stop::query()
                 ->where('route_id', $lockedRoute->id)
-                ->where('status', StopStatus::Pending)
+                ->where('status', StopStatus::PENDING)
                 ->orderBy('position')
                 ->lockForUpdate()
                 ->get();
@@ -172,7 +172,7 @@ class RouteProgressService
     {
         $active = Route::query()
             ->where('driver_id', $driver->id)
-            ->where('status', RouteStatus::Active)
+            ->where('status', RouteStatus::ACTIVE)
             ->with('stops')
             ->orderByDesc('started_at')
             ->first();
@@ -183,7 +183,7 @@ class RouteProgressService
 
         return Route::query()
             ->where('driver_id', $driver->id)
-            ->where('status', RouteStatus::Scheduled)
+            ->where('status', RouteStatus::SCHEDULED)
             ->whereDate('service_date', now()->toDateString())
             ->with('stops')
             ->orderByRaw('scheduled_start_at IS NULL, scheduled_start_at ASC')
@@ -200,7 +200,7 @@ class RouteProgressService
         return Stop::query()
             ->where('route_id', $stop->route_id)
             ->where('position', '<', $stop->position)
-            ->whereNotIn('status', [StopStatus::Completed, StopStatus::Skipped, StopStatus::Cancelled])
+            ->whereNotIn('status', [StopStatus::COMPLETED, StopStatus::SKIPPED, StopStatus::CANCELLED])
             ->count();
     }
 

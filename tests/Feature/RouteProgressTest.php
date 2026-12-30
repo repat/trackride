@@ -120,13 +120,13 @@ class RouteProgressTest extends TestCase
 
     public function test_enum_labels_are_human_readable(): void
     {
-        $this->assertSame('En Route', StopStatus::EnRoute->label());
-        $this->assertSame('In Service', StopStatus::InService->label());
-        $this->assertSame('Not geocoded', GeocodeStatus::NotGeocoded->label());
-        $this->assertSame('ETA', VisibilityMode::Eta->label());
-        $this->assertSame('Platform Admin', UserRole::PlatformAdmin->label());
-        $this->assertSame('Scheduled', RouteStatus::Scheduled->label());
-        $this->assertSame('en_route', StopStatus::EnRoute->value);
+        $this->assertSame('En Route', StopStatus::EN_ROUTE->label());
+        $this->assertSame('In Service', StopStatus::IN_SERVICE->label());
+        $this->assertSame('Not geocoded', GeocodeStatus::NOT_GEOCODED->label());
+        $this->assertSame('ETA', VisibilityMode::ETA->label());
+        $this->assertSame('Platform Admin', UserRole::PLATFORM_ADMIN->label());
+        $this->assertSame('Scheduled', RouteStatus::SCHEDULED->label());
+        $this->assertSame('en_route', StopStatus::EN_ROUTE->value);
     }
 
     public function test_stop_country_must_be_valid_iso_alpha2_and_dropdown_renders(): void

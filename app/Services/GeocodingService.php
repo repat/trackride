@@ -49,7 +49,7 @@ class GeocodingService
             $stop->forceFill([
                 'latitude' => $cached->latitude,
                 'longitude' => $cached->longitude,
-                'geocode_status' => GeocodeStatus::Geocoded,
+                'geocode_status' => GeocodeStatus::GEOCODED,
                 'geocoded_at' => now(),
             ])->save();
 
@@ -101,11 +101,11 @@ class GeocodingService
             $stop->forceFill([
                 'latitude' => $latitude,
                 'longitude' => $longitude,
-                'geocode_status' => GeocodeStatus::Geocoded,
+                'geocode_status' => GeocodeStatus::GEOCODED,
                 'geocoded_at' => now(),
             ])->save();
         } catch (\Throwable) {
-            $stop->forceFill(['geocode_status' => GeocodeStatus::Failed])->save();
+            $stop->forceFill(['geocode_status' => GeocodeStatus::FAILED])->save();
         }
 
         return $stop;

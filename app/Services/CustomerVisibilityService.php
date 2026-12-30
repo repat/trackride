@@ -25,7 +25,7 @@ class CustomerVisibilityService
         $route = $stop->route;
         $company = $route->company;
         $settings = $company?->settings ?? new CompanySetting([
-            'customer_visibility_default' => VisibilityMode::Queue,
+            'customer_visibility_default' => VisibilityMode::QUEUE,
             'live_location_enabled' => true,
             'default_travel_buffer_minutes' => 10,
         ]);
@@ -36,9 +36,9 @@ class CustomerVisibilityService
 
         return [
             'status' => $this->customerStatus($stop),
-            'stops_remaining' => $level >= $this->level(VisibilityMode::Queue) ? $stopsRemaining : null,
-            'estimated_arrival' => $level >= $this->level(VisibilityMode::Eta) ? $this->estimatedArrival($stop, $settings) : null,
-            'location' => $level >= $this->level(VisibilityMode::Live) && $this->maySeeLocation($stop, $latestLocation)
+            'stops_remaining' => $level >= $this->level(VisibilityMode::QUEUE) ? $stopsRemaining : null,
+            'estimated_arrival' => $level >= $this->level(VisibilityMode::ETA) ? $this->estimatedArrival($stop, $settings) : null,
+            'location' => $level >= $this->level(VisibilityMode::LIVE) && $this->maySeeLocation($stop, $latestLocation)
                 ? [
                     'latitude' => (float) $latestLocation->latitude,
                     'longitude' => (float) $latestLocation->longitude,
@@ -60,7 +60,7 @@ class CustomerVisibilityService
     public function maySeeLocation(Stop $stop, ?Location $location): bool
     {
         return $location !== null
-            && $stop->status === StopStatus::EnRoute
+            && $stop->status === StopStatus::EN_ROUTE
             && $stop->route->status->value === 'active'
             && $location->company_id === $stop->company_id
             && $location->isFresh(120);
@@ -68,7 +68,7 @@ class CustomerVisibilityService
 
     protected function customerStatus(Stop $stop): string
     {
-        if ($stop->status === StopStatus::Cancelled || $stop->route->status->value === 'cancelled') {
+        if ($stop->status === StopStatus::CANCELLED || $stop->route->status->value === 'cancelled') {
             return 'cancelled';
         }
 
@@ -76,11 +76,11 @@ class CustomerVisibilityService
             return $stop->status->value;
         }
 
-        if ($stop->status === StopStatus::EnRoute) {
+        if ($stop->status === StopStatus::EN_ROUTE) {
             return 'en_route';
         }
 
-        if ($stop->status === StopStatus::Arrived || $stop->status === StopStatus::InService) {
+        if ($stop->status === StopStatus::ARRIVED || $stop->status === StopStatus::IN_SERVICE) {
             return 'arrived';
         }
 
@@ -91,8 +91,8 @@ class CustomerVisibilityService
     {
         $mode = $stop->effectiveVisibility($settings);
 
-        if ($mode === VisibilityMode::Live && ! $settings->live_location_enabled) {
-            $mode = VisibilityMode::Eta;
+        if ($mode === VisibilityMode::LIVE && ! $settings->live_location_enabled) {
+            $mode = VisibilityMode::ETA;
         }
 
         return $this->level($mode);
@@ -101,10 +101,10 @@ class CustomerVisibilityService
     protected function level(VisibilityMode $mode): int
     {
         return match ($mode) {
-            VisibilityMode::Private => 0,
-            VisibilityMode::Queue => 1,
-            VisibilityMode::Eta => 2,
-            VisibilityMode::Live => 3,
+            VisibilityMode::PRIVATE => 0,
+            VisibilityMode::QUEUE => 1,
+            VisibilityMode::ETA => 2,
+            VisibilityMode::LIVE => 3,
         };
     }
 
@@ -134,7 +134,7 @@ class CustomerVisibilityService
             $priorMinutes += (int) $candidate->service_duration_minutes + (int) $candidate->buffer_minutes;
         }
 
-        if ($stop->status !== StopStatus::EnRoute) {
+        if ($stop->status !== StopStatus::EN_ROUTE) {
             $priorMinutes += (int) $settings->default_travel_buffer_minutes;
         }
 
@@ -153,7 +153,7 @@ class CustomerVisibilityService
             return 0;
         }
 
-        if ($stop->status === StopStatus::EnRoute) {
+        if ($stop->status === StopStatus::EN_ROUTE) {
             return 10;
         }
 

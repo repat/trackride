@@ -70,7 +70,7 @@ class TenantContext
 
         $user = Auth::user();
         if ($user !== null) {
-            return $user->role === UserRole::PlatformAdmin ? self::MODE_PLATFORM : self::MODE_TENANT;
+            return $user->role === UserRole::PLATFORM_ADMIN ? self::MODE_PLATFORM : self::MODE_TENANT;
         }
 
         return self::MODE_SYSTEM;
@@ -92,7 +92,7 @@ class TenantContext
         }
 
         $user = Auth::user();
-        if ($user !== null && $user->role !== UserRole::PlatformAdmin) {
+        if ($user !== null && $user->role !== UserRole::PLATFORM_ADMIN) {
             return $user->company_id;
         }
 

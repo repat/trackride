@@ -10,7 +10,7 @@ trait StopMethods
 {
     public function isFinal(): bool
     {
-        return in_array($this->status, [StopStatus::Completed, StopStatus::Skipped, StopStatus::Cancelled], true);
+        return in_array($this->status, [StopStatus::COMPLETED, StopStatus::SKIPPED, StopStatus::CANCELLED], true);
     }
 
     public function effectiveVisibility(CompanySetting $settings): VisibilityMode

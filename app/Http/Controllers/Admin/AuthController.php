@@ -20,7 +20,7 @@ class AuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->intended(Auth::user()->role === UserRole::PlatformAdmin ? route('platform.dashboard') : route('dashboard'));
+            return redirect()->intended(Auth::user()->role === UserRole::PLATFORM_ADMIN ? route('platform.dashboard') : route('dashboard'));
         }
 
         return view('auth.login');
@@ -44,7 +44,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $user->forceFill(['last_login_at' => now()])->saveQuietly();
 
-        if ($user->role === UserRole::PlatformAdmin) {
+        if ($user->role === UserRole::PLATFORM_ADMIN) {
             return redirect()->intended(route('platform.dashboard'));
         }
 

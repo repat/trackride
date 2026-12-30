@@ -23,6 +23,6 @@ trait RouteMethods
 
     public function isActive(): bool
     {
-        return $this->status === RouteStatus::Active;
+        return $this->status === RouteStatus::ACTIVE;
     }
 }

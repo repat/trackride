@@ -45,7 +45,7 @@ class StopController extends Controller
         ] + $this->stopFields($data));
 
         if (($data['latitude'] ?? null) !== null && ($data['longitude'] ?? null) !== null) {
-            $stop->forceFill(['geocode_status' => $data['geocode_status'] ?? GeocodeStatus::Manual])->save();
+            $stop->forceFill(['geocode_status' => $data['geocode_status'] ?? GeocodeStatus::MANUAL])->save();
         }
 
         $this->audit->log('stop.created', $stop, ['route_id' => $route->id], $stop->company_id);
@@ -69,7 +69,7 @@ class StopController extends Controller
         if (isset($data['geocode_status']) && $data['geocode_status'] !== '') {
             $stop->geocode_status = $data['geocode_status'];
         } elseif ((string) ($data['latitude'] ?? $oldLat) !== (string) $oldLat || (string) ($data['longitude'] ?? $oldLng) !== (string) $oldLng) {
-            $stop->geocode_status = GeocodeStatus::Manual;
+            $stop->geocode_status = GeocodeStatus::MANUAL;
         }
 
         $stop->save();
@@ -166,6 +166,6 @@ class StopController extends Controller
      */
     protected function statusFromCoordinates(array $data): GeocodeStatus
     {
-        return isset($data['latitude'], $data['longitude']) ? GeocodeStatus::Manual : GeocodeStatus::NotGeocoded;
+        return isset($data['latitude'], $data['longitude']) ? GeocodeStatus::MANUAL : GeocodeStatus::NOT_GEOCODED;
     }
 }

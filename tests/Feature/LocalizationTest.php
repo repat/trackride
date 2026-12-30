@@ -15,10 +15,10 @@ class LocalizationTest extends TestCase
     public function test_enum_labels_follow_the_current_locale(): void
     {
         app()->setLocale('en');
-        $this->assertSame('En Route', StopStatus::EnRoute->label());
+        $this->assertSame('En Route', StopStatus::EN_ROUTE->label());
 
         app()->setLocale('de');
-        $this->assertSame('Unterwegs', StopStatus::EnRoute->label());
+        $this->assertSame('Unterwegs', StopStatus::EN_ROUTE->label());
     }
 
     public function test_locale_dropdown_persists_to_session_and_user(): void

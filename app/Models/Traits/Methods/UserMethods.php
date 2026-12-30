@@ -9,17 +9,17 @@ trait UserMethods
 {
     public function isPlatformAdmin(): bool
     {
-        return $this->role === UserRole::PlatformAdmin;
+        return $this->role === UserRole::PLATFORM_ADMIN;
     }
 
     public function isTenantUser(): bool
     {
-        return $this->role !== UserRole::PlatformAdmin && $this->company_id !== null;
+        return $this->role !== UserRole::PLATFORM_ADMIN && $this->company_id !== null;
     }
 
     public function isCompanyAdmin(): bool
     {
-        return $this->role === UserRole::Admin;
+        return $this->role === UserRole::ADMIN;
     }
 
     public function isActive(): bool

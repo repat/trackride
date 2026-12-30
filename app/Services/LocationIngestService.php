@@ -80,7 +80,7 @@ class LocationIngestService
     {
         $query = Route::query()
             ->where('driver_id', $device->driver_id)
-            ->where('status', RouteStatus::Active);
+            ->where('status', RouteStatus::ACTIVE);
 
         if ($routeId !== null) {
             $query->whereKey($routeId);

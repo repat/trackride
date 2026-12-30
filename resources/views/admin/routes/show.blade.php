@@ -61,14 +61,16 @@
     <h2>Stops ({{ $route->stops->count() }})</h2>
     <p class="muted">Use ↑/↓ on pending stops, then save the order. Completed/skipped stops keep their historical position.</p>
 
+    {{-- Stop cards contain their own forms, so they must NOT be nested inside the reorder form. --}}
+    <div id="pending-stops">
+        @foreach ($route->stops as $stop)
+            @include('admin.routes._stop', ['stop' => $stop])
+        @endforeach
+    </div>
     <form method="POST" action="{{ route('routes.stops.reorder', $route) }}" id="reorder-form">
         @csrf
-        <div id="pending-stops">
-            @foreach ($route->stops as $stop)
-                @include('admin.routes._stop', ['stop' => $stop])
-            @endforeach
-        </div>
-        <div class="actions"><button type="submit">Save order</button></div>
+        <div id="reorder-inputs"></div>
+        <div class="actions"><button type="button" id="save-order-btn">Save order</button></div>
     </form>
 </div>
 
@@ -103,6 +105,19 @@
 
 @push('scripts')
 <script>
+    document.getElementById('save-order-btn')?.addEventListener('click', () => {
+        const container = document.getElementById('reorder-inputs');
+        container.innerHTML = '';
+        document.querySelectorAll('#pending-stops [data-stop-row][data-pending-stop]').forEach((row) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'stop_ids[]';
+            input.value = row.dataset.stopId;
+            container.appendChild(input);
+        });
+        document.getElementById('reorder-form').requestSubmit();
+    });
+
     document.querySelectorAll('[data-move]').forEach((button) => {
         button.addEventListener('click', () => {
             const row = button.closest('[data-stop-row]');

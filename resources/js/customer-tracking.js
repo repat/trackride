@@ -29,7 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         setText('tracking-status', statusLabels[data.status] ?? data.status);
-        setText('tracking-queue', data.stops_remaining === null || data.stops_remaining === undefined
+        const isFinal = ['completed', 'skipped', 'cancelled', 'expired'].includes(data.status);
+        setText('tracking-queue', isFinal || data.stops_remaining === null || data.stops_remaining === undefined
             ? ''
             : data.stops_remaining === 0
                 ? 'You are next.'
@@ -54,6 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 marker.setLatLng([data.location.latitude, data.location.longitude]);
                 map.panTo([data.location.latitude, data.location.longitude]);
             }
+        } else if (mapBox) {
+            // No authorized location (e.g. after arrival/completion): hide the map
+            // entirely rather than showing a stale last position.
+            mapBox.style.display = 'none';
         }
 
         const delay = (data.poll_after_seconds ?? 60) * 1000;

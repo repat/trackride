@@ -1,8 +1,5 @@
 @php($isPending = $stop->status->value === 'pending')
-<div class="card" data-stop-row style="margin-bottom:.6rem">
-    @if ($isPending)
-        <input type="hidden" name="stop_ids[]" value="{{ $stop->id }}">
-    @endif
+<div class="card" data-stop-row data-stop-id="{{ $stop->id }}" @if ($isPending) data-pending-stop="1" @endif style="margin-bottom:.6rem">
     <strong>Stop {{ $stop->position }}: {{ $stop->customer_name }}</strong>
     <span class="badge">{{ $stop->status->value }}</span>
     @if ($stop->geocode_status)

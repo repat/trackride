@@ -93,6 +93,26 @@ class RouteProgressTest extends TestCase
         $this->assertSame([$stops[2]->id, $stops[0]->id, $stops[1]->id], $ordered->pluck('id')->all());
     }
 
+    public function test_route_show_page_does_not_nest_stop_forms_inside_reorder_form(): void
+    {
+        $company = $this->makeCompany();
+        $driver = $this->makeDriver($company);
+        $admin = $this->makeUser($company, 'admin');
+        [$route] = $this->makeRouteWithStops($company, $driver, [[], []]);
+
+        $content = $this->actingAs($admin)
+            ->get(route('routes.show', $route))
+            ->assertOk()
+            ->getContent();
+
+        $reorderPos = strpos($content, 'id="reorder-form"');
+        $lastRotatePos = strrpos($content, '/tracking-link');
+
+        $this->assertNotFalse($reorderPos);
+        $this->assertNotFalse($lastRotatePos);
+        $this->assertGreaterThan($lastRotatePos, $reorderPos, 'Reorder form must follow (not wrap) the per-stop forms.');
+    }
+
     public function test_route_company_always_matches_driver_company(): void
     {
         $company = $this->makeCompany();

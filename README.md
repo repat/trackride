@@ -4,7 +4,7 @@ Lightweight appointment/delivery tracking for small businesses: a dispatcher cre
 
 - **Backend:** Laravel 13 / PHP ≥ 8.3, MySQL 8 or MariaDB ≥ 10.6 — only PHP + MySQL/MariaDB required (no Redis, queues, WebSockets, Node or Composer on the production host; assets and dependencies ship in the release build).
 - **Interfaces:** Blade + Alpine dispatcher UI, no-login customer tracking page, versioned device API (`/api/v1`) for the future native Android app, CLI driver simulator for development.
-- **Architecture & implementation plan:** [`docs/architecture-and-implementation-plan.md`](docs/architecture-and-implementation-plan.md)
+- **Documentation:** [Architecture](docs/architecture.md) · [Security & privacy](docs/security-and-privacy.md) · [Hosting requirements](docs/hosting-requirements.md) · [API v1](docs/api-v1.md) · [Full implementation plan](docs/architecture-and-implementation-plan.md)
 
 ## Local development
 

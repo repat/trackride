@@ -14,5 +14,6 @@
         <label class="inline"><input type="checkbox" name="remember" value="1"> Remember me</label>
         <div class="actions"><button type="submit">Sign in</button></div>
     </form>
+    <p><a href="{{ route('password.request') }}">Forgot your password?</a></p>
 </div>
 @endsection

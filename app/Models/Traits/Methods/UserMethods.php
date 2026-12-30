@@ -3,6 +3,7 @@
 namespace App\Models\Traits\Methods;
 
 use App\Enums\UserRole;
+use App\Notifications\ResetPasswordNotification;
 
 trait UserMethods
 {
@@ -24,5 +25,10 @@ trait UserMethods
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
     }
 }

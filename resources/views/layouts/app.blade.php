@@ -20,6 +20,7 @@
                 <a href="{{ route('routes.index') }}">Routes</a>
                 <a href="{{ route('settings.index') }}">Settings</a>
                 @if (auth()->user()->isCompanyAdmin())
+                    <a href="{{ route('users.index') }}">Users</a>
                     <a href="{{ route('audit.index') }}">Audit log</a>
                 @endif
             @endif
